@@ -23,6 +23,23 @@
   --gold:#e7bb2c;--silver:#b5bdc9;--bronze:#d98a4a;--new:#ff5fa2;
 }
 *{box-sizing:border-box}
+
+/* ===== 東西決戦の背景（左上＝東・青、右下＝西・赤）。index.html 下の TOZAI_BG で オン／オフ・終了日を設定 ===== */
+.tz-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:linear-gradient(115deg,
+    color-mix(in srgb,var(--rg-e) 16%,var(--bg)) 0,color-mix(in srgb,var(--rg-e) 7%,var(--bg)) 49.4%,
+    var(--tz-seam) 49.4%,var(--tz-seam) 50.6%,
+    color-mix(in srgb,var(--rg-w) 7%,var(--bg)) 50.6%,color-mix(in srgb,var(--rg-w) 16%,var(--bg)) 100%)}
+.tz-bg span{position:absolute;font-weight:900;line-height:1;font-size:46vmin;opacity:.085;user-select:none;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+.tz-bg .tz-e{left:-3vmin;top:2vmin;color:var(--rg-e)}
+.tz-bg .tz-w{right:-3vmin;bottom:-4vmin;color:var(--rg-w)}
+.tz-bg i{position:absolute;left:50%;top:-20%;width:2px;height:140%;transform:translateX(-50%) rotate(25deg);background:linear-gradient(var(--tz-glow),transparent 30%,transparent 70%,var(--tz-glow));opacity:.6}
+html.tozai{--tz-seam:rgba(255,255,255,.95);--tz-glow:#fff}
+@media (prefers-color-scheme:dark){html.tozai:not([data-theme=light]){--tz-seam:rgba(255,255,255,.14);--tz-glow:rgba(255,255,255,.3)}html.tozai:not([data-theme=light]) .tz-bg span{opacity:.11}}
+html.tozai[data-theme=dark]{--tz-seam:rgba(255,255,255,.14);--tz-glow:rgba(255,255,255,.3)}
+html.tozai[data-theme=dark] .tz-bg span{opacity:.11}
+html.tozai body{background:var(--bg)}
+html.tozai.neon .tz-bg{display:none}
 /* スマホのブラウザが長い文章だけ勝手に文字を大きくする機能（文字の自動拡大）を止める */
 html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;line-height:1.5}
@@ -346,6 +363,7 @@ html.force-m .pf-fab{right:calc(50% - 208px)}
 .chip.chip-rg.on .n{opacity:.85}
 :root{--rg-e:#2563eb;--rg-w:#e0303f}
 .rgm{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:5px;font-size:.68rem;font-weight:800;color:#fff;margin-left:6px;vertical-align:middle;line-height:1}
+.mt .rgm{width:1.3em;height:1.3em;font-size:.66rem;margin-left:5px;vertical-align:1px;flex:0 0 auto}
 .rgm.rg-e{background:var(--rg-e)}.rgm.rg-w{background:var(--rg-w)}
 .tag.tag-rg{color:#fff!important;font-weight:800}
 .tag.tag-rg.rg-e{background:var(--rg-e)!important}.tag.tag-rg.rg-w{background:var(--rg-w)!important}
@@ -649,6 +667,15 @@ setTimeout(function(){
 </script>
 </head>
 <body>
+<div class="tz-bg" id="tzBg" hidden aria-hidden="true"><span class="tz-e">東</span><span class="tz-w">西</span><i></i></div>
+<script>
+/* 東西決戦の背景：on を false にすると元の背景に戻る。until の日付を過ぎると自動で元に戻る（空欄なら期限なし） */
+var TOZAI_BG = { on: true, until: "2027-01-10" };
+(function(){
+  var t = TOZAI_BG, end = t.until ? new Date(t.until + "T23:59:59").getTime() : 0;
+  if(t.on && (!end || Date.now() <= end)){ document.documentElement.classList.add("tozai"); document.getElementById("tzBg").hidden = false; }
+})();
+</script>
 <div class="wrap">
   <header>
     <div>
@@ -1129,7 +1156,7 @@ function mobileCard(m, isNew){
   const subs = [m.sub1, m.sub2].filter(Boolean).map((w,i)=>`<span class="msub">${wIcon(w, catOf(w), "xs")}${esc(w)}</span>`).join("");
   const pk = st.picked.has(m.key);
   return `<div class="mc"><button class="mck${pk?' on':''}" data-mpick="${esc(m.key)}" aria-label="${pk?'選択を外す':'選択する'}">✓</button>${rk}${avatar(m, "md")}
-    <div class="mt"><b>${esc(m.name)}${onlineNow(m)?'<i class="mon" title="今は主な浮上時間帯です"></i>':''}${isNew?'<span class="newb">NEW</span>':''}</b>
+    <div class="mt"><b>${esc(m.name)}${typeof regionMark === "function" ? regionMark(m) : ""}${onlineNow(m)?'<i class="mon" title="今は主な浮上時間帯です"></i>':''}${isNew?'<span class="newb">NEW</span>':''}</b>
       <small class="mw">${esc(m.main) || "メインブキ未登録"}</small>
       ${subs ? `<small class="ms">${subs}</small>` : ""}</div>
     <span class="mp">${m.power || "–"}</span><button class="fav mfavb${isFav(m)?' on':''}" data-fav="${esc(m.key)}" aria-label="${isFav(m)?'お気に入りから外す':'お気に入りに追加'}">${isFav(m)?'★':'☆'}</button></div>`;
