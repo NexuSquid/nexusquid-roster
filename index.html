@@ -24,22 +24,6 @@
 }
 *{box-sizing:border-box}
 
-/* ===== 東西決戦の背景（左上＝東・青、右下＝西・赤）。index.html 下の TOZAI_BG で オン／オフ・終了日を設定 ===== */
-.tz-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
-  background:linear-gradient(115deg,
-    color-mix(in srgb,var(--rg-e) 16%,var(--bg)) 0,color-mix(in srgb,var(--rg-e) 7%,var(--bg)) 49.4%,
-    var(--tz-seam) 49.4%,var(--tz-seam) 50.6%,
-    color-mix(in srgb,var(--rg-w) 7%,var(--bg)) 50.6%,color-mix(in srgb,var(--rg-w) 16%,var(--bg)) 100%)}
-.tz-bg span{position:absolute;font-weight:900;line-height:1;font-size:46vmin;opacity:.085;user-select:none;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
-.tz-bg .tz-e{left:-3vmin;top:2vmin;color:var(--rg-e)}
-.tz-bg .tz-w{right:-3vmin;bottom:-4vmin;color:var(--rg-w)}
-.tz-bg i{position:absolute;left:50%;top:-20%;width:2px;height:140%;transform:translateX(-50%) rotate(25deg);background:linear-gradient(var(--tz-glow),transparent 30%,transparent 70%,var(--tz-glow));opacity:.6}
-html.tozai{--tz-seam:rgba(255,255,255,.95);--tz-glow:#fff}
-@media (prefers-color-scheme:dark){html.tozai:not([data-theme=light]){--tz-seam:rgba(255,255,255,.14);--tz-glow:rgba(255,255,255,.3)}html.tozai:not([data-theme=light]) .tz-bg span{opacity:.11}}
-html.tozai[data-theme=dark]{--tz-seam:rgba(255,255,255,.14);--tz-glow:rgba(255,255,255,.3)}
-html.tozai[data-theme=dark] .tz-bg span{opacity:.11}
-html.tozai body{background:var(--bg)}
-html.tozai.neon .tz-bg{display:none}
 /* スマホのブラウザが長い文章だけ勝手に文字を大きくする機能（文字の自動拡大）を止める */
 html{-webkit-text-size-adjust:100%;-moz-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;line-height:1.5}
@@ -356,30 +340,6 @@ html.force-m .pf-fab{right:calc(50% - 208px)}
 .mc .newb{font-size:.6rem}
 .mck{flex:0 0 28px;width:28px;height:28px;margin:-4px -2px -4px -4px;border-radius:50%;border:2px solid color-mix(in srgb,var(--muted) 55%,transparent);background:var(--surface);color:transparent;padding:0;font-size:.85rem;font-weight:900;line-height:1;display:grid;place-items:center;cursor:pointer}
 .mt{overflow:hidden}.mt .ms{min-width:0}.msub{max-width:100%;overflow:hidden;text-overflow:ellipsis;display:inline-block}.msub .wi.xs{vertical-align:-3px;width:1.4em;height:1.4em}
-.chip.chip-rg{font-weight:700}
-.chip.chip-rg.rg-e{border-color:color-mix(in srgb,var(--rg-e) 55%,var(--line));color:var(--rg-e)}
-.chip.chip-rg.rg-w{border-color:color-mix(in srgb,var(--rg-w) 55%,var(--line));color:var(--rg-w)}
-.chip.chip-rg.on.rg-e{background:var(--rg-e);color:#fff}.chip.chip-rg.on.rg-w{background:var(--rg-w);color:#fff}
-.chip.chip-rg.on .n{opacity:.85}
-:root{--rg-e:#2563eb;--rg-w:#e0303f}
-.rgm{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:5px;font-size:.68rem;font-weight:800;color:#fff;margin-left:6px;vertical-align:middle;line-height:1}
-.mt .rgm{width:1.3em;height:1.3em;font-size:.66rem;margin-left:5px;vertical-align:1px;flex:0 0 auto}
-.rgm.rg-e{background:var(--rg-e)}.rgm.rg-w{background:var(--rg-w)}
-.tag.tag-rg{color:#fff!important;font-weight:800}
-.tag.tag-rg.rg-e{background:var(--rg-e)!important}.tag.tag-rg.rg-w{background:var(--rg-w)!important}
-.rg-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (max-width:640px){.rg-cols{grid-template-columns:1fr}}
-.rg-side{border-radius:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--rc);min-width:0}
-.rg-side h3{margin:0 0 4px;font-size:1.1rem;color:var(--rc)}
-.rg-stat{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.82rem;color:var(--muted);margin-bottom:8px;font-variant-numeric:tabular-nums}
-.rg-stat b{color:var(--ink);font-size:1rem}
-.rg-bar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--chip);margin:6px 0 4px}
-.rg-bar i{display:block;height:100%}
-.rg-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);min-width:0}
-.rg-row:last-child{border-bottom:none}
-.rg-row .person{min-width:0;overflow:hidden}
-.rg-row .person b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rg-row .p{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
 .chip.chip-fav{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));color:var(--gold);font-weight:700}
 .chip.chip-fav.on{background:var(--gold);border-color:var(--gold);color:#fff}
 .chip.chip-fav.on .n{opacity:.85}
@@ -505,6 +465,164 @@ body.has-sel .wrap{padding-bottom:210px}
 .chg b{color:var(--ink)}
 .gup{color:#16a34a;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .gft{font-variant-numeric:tabular-nums;font-size:.85rem;white-space:nowrap}
+
+/* ===== 今年の振り返り（ストーリー表示） ===== */
+.st-back{position:fixed;inset:0;z-index:60;background:#0b0d12;display:flex;align-items:center;justify-content:center}
+.st-back[hidden]{display:none}
+.st{--c:#5b3cf5;--c2:#1e1b4b;position:relative;width:min(100vw,460px);height:min(100dvh,860px);overflow:hidden;color:#fff;background:linear-gradient(160deg,var(--c),var(--c2));user-select:none;-webkit-user-select:none;touch-action:manipulation}
+@media (min-width:500px){.st{border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+.st.lt{color:#15171c}
+.st-blob{position:absolute;border-radius:50%;opacity:.22;background:#fff;animation:stFloat 9s ease-in-out infinite alternate;pointer-events:none}
+.st-blob.b1{width:260px;height:260px;right:-90px;top:-70px}
+.st-blob.b2{width:180px;height:180px;left:-70px;bottom:60px;animation-duration:12s;opacity:.14}
+.st-blob.b3{width:90px;height:90px;right:30px;bottom:-30px;animation-duration:7s;opacity:.18}
+@keyframes stFloat{from{transform:translate(0,0) scale(1)}to{transform:translate(-24px,30px) scale(1.12)}}
+.st-bar{position:absolute;left:12px;right:56px;top:calc(12px + env(safe-area-inset-top));display:flex;gap:4px;z-index:3}
+.st-bar i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
+.st-bar i b{display:block;height:100%;width:0;background:#fff}
+.st-bar i.done b{width:100%}
+.st-bar i.on b{animation:stProg var(--dur,7s) linear forwards}
+.st.paused .st-bar i.on b{animation-play-state:paused}
+.st-bar i.on.last b{animation:none;width:100%}
+.st.lt .st-bar i{background:rgba(0,0,0,.18)}.st.lt .st-bar i b{background:#15171c}
+@keyframes stProg{from{width:0}to{width:100%}}
+.st-x{position:absolute;right:10px;top:calc(2px + env(safe-area-inset-top));z-index:6;border:none;background:rgba(0,0,0,.25);color:#fff;width:36px;height:36px;border-radius:50%;font-size:1rem;cursor:pointer}
+.st-slide{position:absolute;inset:0;padding:64px 26px 48px;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:0;pointer-events:none;transition:opacity .35s}
+.st-slide.on{opacity:1}
+.st-slide>*{opacity:0;transform:translateY(18px)}
+.st-slide.on>*{animation:stIn .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i,0) * .18s + .1s)}
+@keyframes stIn{to{opacity:1;transform:none}}
+.st-k{font-size:.85rem;font-weight:800;letter-spacing:.12em;opacity:.85}
+.st-h{font-size:2.1rem;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.st-p{font-size:1rem;line-height:1.6;opacity:.92}
+.st-tap{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:.8rem;animation:stBlink 1.6s ease-in-out infinite!important;opacity:.7;transform:none}
+@keyframes stBlink{50%{opacity:.25}}
+.st-av{width:110px;height:110px;border-radius:30px;background:rgba(255,255,255,.95);display:grid;place-items:center;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.st-av img{width:100%;height:100%;object-fit:cover}
+.st-av .wi{width:80px!important;height:80px!important;background:none!important}
+.st-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.st-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:14px;min-width:0}
+.st.lt .st-card{background:rgba(255,255,255,.45);border-color:rgba(0,0,0,.08)}
+.st-card .k{font-size:.72rem;font-weight:800;opacity:.85}
+.st-card .v{font-size:1.9rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2;overflow-wrap:anywhere}
+.st-card .v small{font-size:.8rem;margin-left:2px;opacity:.85}
+.st-card .s{font-size:.72rem;opacity:.8}
+.st-chart{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:190px;align-items:end}
+.st-chart div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.st-chart i{display:block;width:100%;border-radius:6px 6px 3px 3px;background:rgba(255,255,255,.45);transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.st-chart .best i{background:#fff;box-shadow:0 0 18px rgba(255,255,255,.6)}
+.st.lt .st-chart i{background:rgba(0,0,0,.25)}.st.lt .st-chart .best i{background:#15171c;box-shadow:none}
+.st-slide.on .st-chart i{transform:scaleY(1)}
+.st-chart span{font-size:.65rem;font-weight:800;opacity:.85}
+.st-chart b{font-size:.62rem;opacity:.9}
+.st-mon{font-size:5rem;font-weight:900;line-height:.9;letter-spacing:-.03em}
+.st-mon small{font-size:1.4rem;margin-left:4px}
+.st-list{display:grid;gap:8px;max-height:56vh;overflow:auto;padding-right:2px}
+.st-it{display:flex;gap:10px;align-items:flex-start;background:rgba(255,255,255,.14);border-radius:14px;padding:10px 12px;font-size:.92rem;line-height:1.45}
+.st.lt .st-it{background:rgba(255,255,255,.45)}
+.st-it .ic{flex:0 0 auto;min-width:28px;height:28px;padding:0 4px;border-radius:8px;background:rgba(255,255,255,.92);color:#15171c;display:grid;place-items:center;font-size:.72rem;font-weight:900}
+.st-it .ic svg{width:16px;height:16px}
+.st-it .ic .wi{margin:0!important;background:none!important}
+.st-it b{font-weight:800}
+.st-it small{display:block;font-size:.75rem;opacity:.8}
+.st-q{font-size:1.2rem;font-weight:800;line-height:1.55;background:rgba(255,255,255,.14);border-left:5px solid currentColor;border-radius:0 16px 16px 0;padding:14px 16px;overflow-wrap:anywhere}
+.st-q small{display:block;font-size:.72rem;font-weight:600;opacity:.75;margin-top:4px}
+.st-btns{display:flex;flex-direction:column;gap:10px}
+.st-btns button{font:inherit;font-weight:800;border:none;border-radius:14px;padding:13px;background:#fff;color:#15171c;cursor:pointer}
+.st-btns button.sub{background:rgba(255,255,255,.2);color:inherit}
+.st.lt .st-btns button{background:#15171c;color:#fff}.st.lt .st-btns button.sub{background:rgba(0,0,0,.1);color:inherit}
+.st-nav{position:absolute;top:50px;bottom:0;z-index:2;cursor:pointer}
+.st-nav.prev{left:0;width:30%}.st-nav.next{right:0;width:70%}
+.st-slide.on .st-btns,.st-slide.on .st-list{position:relative;z-index:5;pointer-events:auto}
+.st-hist{background:rgba(255,255,255,.12);border-radius:16px;padding:10px 12px 8px}
+.st.lt .st-hist{background:rgba(255,255,255,.4)}
+.st-hk{font-size:.8rem;margin-bottom:6px}
+.st-hb{display:flex;gap:3px;height:64px;align-items:flex-end;padding-top:16px}
+.st-hb div{flex:1;height:100%;display:flex;align-items:flex-end;position:relative}
+.st-hb i{display:block;width:100%;border-radius:4px 4px 1px 1px;background:rgba(255,255,255,.4);transform:scaleY(0);transform-origin:bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.st-slide.on .st-hb i{transform:scaleY(1)}
+.st-hb .me i{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.7)}
+.st.lt .st-hb i{background:rgba(0,0,0,.22)}.st.lt .st-hb .me i{background:#15171c;box-shadow:none}
+.st-hb em{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:.62rem;font-weight:800;white-space:nowrap;margin-bottom:2px}
+.st-hx{display:flex;justify-content:space-between;font-size:.62rem;opacity:.75;margin-top:3px}
+.st-rank{display:grid;gap:5px}
+.st-rr{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.12);border-radius:12px;padding:7px 12px;font-size:.9rem}
+.st.lt .st-rr{background:rgba(255,255,255,.4)}
+.st-rr .r{width:1.6em;font-weight:900;text-align:center}
+.st-rr .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.st-rr .v{font-weight:800;font-variant-numeric:tabular-nums}
+.st-rr .v small{font-size:.7rem;opacity:.8;margin-left:1px}
+.st-rr.me{background:#fff;color:#15171c;font-weight:800}
+.st.lt .st-rr.me{background:#15171c;color:#fff}
+.st-tb{flex:1.4;height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+.st-tb i{display:block;height:100%;background:currentColor;opacity:.8;border-radius:4px;transform:scaleX(0);transform-origin:left;transition:transform .9s .8s cubic-bezier(.2,.8,.2,1)}
+.st-slide.on .st-tb i{transform:scaleX(1)}
+.st-img{position:absolute;inset:0;z-index:10;background:#101218;padding:56px 22px 24px;display:flex;flex-direction:column;gap:12px;color:#fff;overflow:auto}
+.st-imgw{flex:1;min-height:180px;position:relative;display:grid;place-items:center}
+.st-img .st-btns{flex-direction:row;flex-wrap:wrap}.st-img .st-btns>*{flex:1 1 40%;padding:11px}
+.st-imgw img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
+.st-cm{display:grid;gap:6px;font-size:.8rem;font-weight:700;opacity:.95}
+.st-cm input{font:inherit;font-size:16px;font-weight:600;padding:11px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff}
+.st-cm input::placeholder{color:rgba(255,255,255,.45)}
+.st-cm input:focus{outline:2px solid #fff;outline-offset:1px}
+.st-btns a{font:inherit;font-weight:800;border-radius:14px;padding:13px;background:#fff;color:#15171c;text-align:center;text-decoration:none}
+.st-img .st-btns button.sub{background:rgba(255,255,255,.18);color:#fff}
+.st-img .st-btns button:not(.sub){background:#fff;color:#15171c}
+.st-rr.gap{background:none;justify-content:center;padding:0;opacity:.7}
+.st-quiet{font-size:1.1rem;line-height:1.7;opacity:.8}
+@media (max-width:500px){.st-slide{justify-content:flex-start;padding-top:calc(76px + 5vh + env(safe-area-inset-top));padding-bottom:24vh}.st-list{max-height:none;overflow:visible}.st-slide.on .st-list{max-height:calc(100dvh - 76px - 5vh - 24vh - 120px);overflow:auto;-webkit-mask-image:linear-gradient(#000 calc(100% - 24px),transparent);mask-image:linear-gradient(#000 calc(100% - 24px),transparent);padding-bottom:20px}.st-tap{bottom:auto;top:calc(100dvh - 30vh)}}
+@media (prefers-reduced-motion:reduce){.st-slide>*,.st-slide.on>*{animation:none;opacity:1;transform:none}.st-blob{animation:none}.st-chart i{transition:none}}
+/* 今年の振り返り */
+.rc-hero{border-radius:18px;padding:18px;color:#fff;background:linear-gradient(135deg,var(--rcc),color-mix(in srgb,var(--rcc) 50%,#111));display:flex;gap:14px;align-items:center;position:relative;overflow:hidden}
+.rc-hero::after{content:"";position:absolute;right:-50px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.1)}
+.rc-hero.lt{color:#1b1d22}
+.rc-hero .yr{font-size:.85rem;font-weight:800;opacity:.85;letter-spacing:.06em}
+.rc-hero .nm{font-size:1.6rem;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.rc-hero .sub{font-size:.85rem;opacity:.9}
+.rc-hero .wi,.rc-hero .avw{flex:0 0 auto;z-index:1}
+.rc-hero .wi{background:rgba(255,255,255,.95)!important}
+.rc-hero>div{z-index:1;min-width:0}
+.rc-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.rc-k{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.rc-k .k{font-size:.72rem;color:var(--muted);font-weight:700}
+.rc-k .v{font-size:1.35rem;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.3}
+.rc-k .v small{font-size:.75rem;font-weight:700;color:var(--muted);margin-left:2px}
+.rc-k .s{font-size:.72rem;color:var(--muted)}
+.rc-tl{position:relative;margin:4px 0 0 8px;padding-left:18px;border-left:2px solid var(--line);display:grid;gap:12px}
+.rc-ev{position:relative}
+.rc-ev::before{content:"";position:absolute;left:-25px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:3px solid var(--rcc)}
+.rc-ev .d{font-size:.72rem;color:var(--muted);font-weight:700}
+.rc-ev .t{font-weight:700;font-size:.92rem;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.rc-ev .t .arr{color:var(--muted);font-weight:400}
+.rc-ev .t s{color:var(--muted);font-weight:500}
+.rc-xp svg{width:100%;height:auto;display:block}
+.rc-xp .ln{fill:none;stroke:var(--rcc);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.rc-xp .ar{fill:color-mix(in srgb,var(--rcc) 14%,transparent)}
+.rc-sl{flex:0 0 3.2em;color:var(--muted);font-weight:700;font-size:.72rem}
+.rc-ev .t span{display:inline-flex;align-items:center}
+.rc-xp text{font-size:15px;fill:var(--muted);font-weight:700}
+.rc-xp .pk{fill:var(--rcc)}
+.rc-empty{font-size:.85rem;color:var(--muted)}
+.rc-tb{font-variant-numeric:tabular-nums}
+.rc-tr{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 7.5em;gap:8px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:.9rem;align-items:center}
+.rc-tr>span{text-align:right;white-space:nowrap}
+.rc-tr>span:first-child{text-align:left;font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.rc-th{font-size:.72rem;color:var(--muted);font-weight:700;padding-top:0}
+.rc-tr small{font-size:.7rem;color:var(--muted);margin-left:1px}
+.rc-rk{font-style:normal}
+.rc-rk{display:inline-block;margin-left:6px;font-size:.68rem;font-weight:800;color:var(--rcc);background:color-mix(in srgb,var(--rcc) 12%,transparent);border-radius:999px;padding:0 6px}
+.rc-mon{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;height:120px;align-items:end}
+.rc-mb{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.rc-mb i{display:block;width:100%;max-width:26px;min-height:2px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--rcc) 35%,transparent)}
+.rc-mb.on i{background:var(--rcc)}
+.rc-mb.fut{opacity:.35}
+.rc-mb b{position:absolute;font-size:.62rem;color:var(--muted);font-weight:700;bottom:calc(var(--h,0) + 2px);display:none}
+.rc-mb span{font-size:.65rem;color:var(--muted);margin-top:3px;font-weight:700}
+.rc-mb.on span{color:var(--rcc)}
+.rc-posts{display:grid;gap:8px}
+.rc-q{margin:0;padding:10px 14px;border-left:4px solid var(--rcc);background:color-mix(in srgb,var(--rcc) 7%,var(--surface));border-radius:0 12px 12px 0;font-size:.92rem;line-height:1.6;overflow-wrap:anywhere}
+.rc-q small{display:block;font-size:.7rem;color:var(--muted);margin-top:2px}
+.rc-foot{text-align:center;font-size:.75rem;color:var(--muted)}
 /* フェス */
 .fs-tm{display:inline-flex;align-items:center;gap:5px;font-size:.74rem;font-weight:700;border-radius:999px;padding:2px 9px 2px 7px;white-space:nowrap;background:color-mix(in srgb,var(--tc) 15%,var(--surface));border:1px solid color-mix(in srgb,var(--tc) 55%,transparent);color:var(--ink)}
 .fs-tm::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--tc);flex:0 0 auto}
@@ -667,15 +785,6 @@ setTimeout(function(){
 </script>
 </head>
 <body>
-<div class="tz-bg" id="tzBg" hidden aria-hidden="true"><span class="tz-e">東</span><span class="tz-w">西</span><i></i></div>
-<script>
-/* 東西決戦の背景：on を false にすると元の背景に戻る。until の日付を過ぎると自動で元に戻る（空欄なら期限なし） */
-var TOZAI_BG = { on: true, until: "2027-01-10" };
-(function(){
-  var t = TOZAI_BG, end = t.until ? new Date(t.until + "T23:59:59").getTime() : 0;
-  if(t.on && (!end || Date.now() <= end)){ document.documentElement.classList.add("tozai"); document.getElementById("tzBg").hidden = false; }
-})();
-</script>
 <div class="wrap">
   <header>
     <div>
@@ -705,7 +814,7 @@ var TOZAI_BG = { on: true, until: "2027-01-10" };
     <button class="tbtn" data-tool="stats">サーバー統計</button>
     <button class="tbtn" data-tool="stale">情報が古い人<span class="tn" id="staleN"></span></button>
     <button class="tbtn" data-tool="fes" id="fesBtn" hidden>フェスランキング</button>
-    <button class="tbtn" data-tool="region" id="rgBtn" hidden>東西決戦</button>
+    <button class="tbtn" data-tool="recap" id="recapBtn">今年の振り返り</button>
   </div>
 
   <div class="panel">
@@ -772,6 +881,7 @@ var TOZAI_BG = { on: true, until: "2027-01-10" };
   <div class="layout-sw" id="layoutSw">表示切替：<button data-l="auto">自動</button>・<button data-l="m">スマホ版</button>・<button data-l="pc">PC版</button></div>
 </div>
 
+<div class="st-back" id="stback" hidden><div class="st" id="st" role="dialog" aria-modal="true" aria-label="今年の振り返り"></div></div>
 <div class="tl-back" id="tlback"><div class="tl" id="tl" role="dialog" aria-modal="true"></div></div>
 <div class="pf-back" id="pfback"><button class="pf-fab" data-close aria-label="閉じる">✕</button><div class="pf" id="pf" role="dialog" aria-modal="true"></div></div>
 <div class="selbar" id="selbar">
@@ -813,7 +923,7 @@ function norm(s){ return String(s).normalize("NFKC").toLowerCase().replace(/[ぁ
 const PRESETS = [["3200+",3200,null],["3000〜3199",3000,3199.9],["2800〜2999",2800,2999.9],["2600〜2799",2600,2799.9],["〜2599",null,2599.9]];
 const DAY = 864e5;
 let members = [], timer = null;
-const st = { cats:new Set(), picked:new Set(), region:"" };
+const st = { cats:new Set(), picked:new Set() };
 const $ = id => document.getElementById(id);
 const X_URL = "https:\/\/x.com/"; /* スラッシュ2つを直接書かないための書き方 */
 const esc = s => String(s).replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -839,7 +949,7 @@ function showLocalCache(){
     const c = JSON.parse(localStorage.getItem(LOCAL_KEY) || "null");
     if(!c || !c.d || !c.d.data) return false;
     lastData = JSON.stringify(c.d);
-    setResults(c.d.results); setFormInfo(c.d.form); setBadges(c.d.badges); setRegions(c.d.regions); setIcons(c.d.icons); setJoins(c.d.joins); setFes(c.d.fes);
+    setResults(c.d.results); setFormInfo(c.d.form); setBadges(c.d.badges); setSummary(c.d.summary); setYearly(c.d.yearly); setEntries(c.d.entries); setIcons(c.d.icons); setJoins(c.d.joins); setFes(c.d.fes);
     parse(toTable(c.d.data));
     if(c.d.images && typeof applyImages === "function") applyImages(c.d.images);
     setStatus("load", "前回（" + new Date(c.t).toLocaleString("ja-JP",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) + "）のデータを表示中・最新を読み込み中…");
@@ -863,7 +973,7 @@ function load(){
       const sig = JSON.stringify(d);
       if(sig === lastData){ lastLoaded = Date.now(); setStatus("ok", "最終更新 " + new Date().toLocaleTimeString("ja-JP")); try{ localStorage.setItem(LOCAL_KEY, JSON.stringify({t: lastLoaded, d: d})); }catch(_e){} return; }
       lastData = sig;
-      setResults(d.results); setFormInfo(d.form); setBadges(d.badges); setRegions(d.regions); setIcons(d.icons); setJoins(d.joins); setFes(d.fes);
+      setResults(d.results); setFormInfo(d.form); setBadges(d.badges); setSummary(d.summary); setYearly(d.yearly); setEntries(d.entries); setIcons(d.icons); setJoins(d.joins); setFes(d.fes);
       parse(toTable(d.data));
       lastLoaded = Date.now();
       setStatus("ok", "最終更新 " + new Date().toLocaleTimeString("ja-JP"));
@@ -988,7 +1098,6 @@ function renderChips(){
   const counts = Object.fromEntries(CATS.map(c=>[c, members.filter(m=>catsOf(m).includes(c)).length]));
   const favN = typeof isFav === "function" ? members.filter(isFav).length : 0, favOn = $("favOnly").checked;
   $("chips").innerHTML = (favN || favOn ? `<button class="chip chip-fav${favOn?' on':''}" data-favf="1" title="お気に入りにした人だけ表示">★ お気に入り<span class="n">${favN}</span></button>` : "") +
-    (typeof regionChips === "function" ? regionChips() : "") +
     `<button class="chip${st.cats.size?'':' on'}" data-cat="">すべて<span class="n">${members.length}</span></button>` +
     CATS.filter(c=>counts[c]).map(c=>`<button class="chip${st.cats.has(c)?' on':''}" data-cat="${c}">${c}<span class="n">${counts[c]}</span></button>`).join("");
   const pmin = $("pmin").value, pmax = $("pmax").value;
@@ -1014,7 +1123,6 @@ function filtered(){
     if($("nowOnline").checked && !onlineNow(m)) return false;
     if($("favOnly").checked && !isFav(m)) return false;
     if($("staleOnly").checked && !isStale(m)) return false;
-    if(st.region && regionOf(m) !== st.region) return false;
     if(inc.some(t=>!m.hay.includes(t))) return false;
     if(exc.some(t=>m.hay.includes(t))) return false;
     return true;
@@ -1156,7 +1264,7 @@ function mobileCard(m, isNew){
   const subs = [m.sub1, m.sub2].filter(Boolean).map((w,i)=>`<span class="msub">${wIcon(w, catOf(w), "xs")}${esc(w)}</span>`).join("");
   const pk = st.picked.has(m.key);
   return `<div class="mc"><button class="mck${pk?' on':''}" data-mpick="${esc(m.key)}" aria-label="${pk?'選択を外す':'選択する'}">✓</button>${rk}${avatar(m, "md")}
-    <div class="mt"><b>${esc(m.name)}${typeof regionMark === "function" ? regionMark(m) : ""}${onlineNow(m)?'<i class="mon" title="今は主な浮上時間帯です"></i>':''}${isNew?'<span class="newb">NEW</span>':''}</b>
+    <div class="mt"><b>${esc(m.name)}${onlineNow(m)?'<i class="mon" title="今は主な浮上時間帯です"></i>':''}${isNew?'<span class="newb">NEW</span>':''}</b>
       <small class="mw">${esc(m.main) || "メインブキ未登録"}</small>
       ${subs ? `<small class="ms">${subs}</small>` : ""}</div>
     <span class="mp">${m.power || "–"}</span><button class="fav mfavb${isFav(m)?' on':''}" data-fav="${esc(m.key)}" aria-label="${isFav(m)?'お気に入りから外す':'お気に入りに追加'}">${isFav(m)?'★':'☆'}</button></div>`;
@@ -1175,7 +1283,7 @@ function render(){
   $("sShown").textContent = shown.length + "人";
   $("sShownAvg").textContent = fmt(avg(spw));
   $("shownM").textContent = `${shown.length}人を表示中` + (spw.length ? `（平均 ${fmt(avg(spw))}）` : "");
-  const nf = st.cats.size + (st.region?1:0) + (($("pmin").value||$("pmax").value)?1:0) + ["hasX","hasFC","newOnly","pickedOnly","nowOnline","favOnly","staleOnly"].filter(id=>$(id).checked).length + (slotAny()?1:0);
+  const nf = st.cats.size + (($("pmin").value||$("pmax").value)?1:0) + ["hasX","hasFC","newOnly","pickedOnly","nowOnline","favOnly","staleOnly"].filter(id=>$(id).checked).length + (slotAny()?1:0);
   $("fcount").textContent = nf || "";
 
   const [sk,sd] = $("sort").value.split(":");
@@ -1195,7 +1303,7 @@ function render(){
     return `<tr class="${picked?'picked':''}${th?' hasc':''}" data-key="${esc(m.key)}"${th?` style="--mc:${th.acc}"`:""}>
       <td class="ck"><input type="checkbox" class="pick" ${picked?"checked":""}></td>
       <td class="rank r${m.rank}">${m.rank}</td>
-      <td class="name"><button class="fav${isFav(m)?' on':''}" data-fav="${esc(m.key)}" title="${isFav(m)?'お気に入りから外す':'お気に入りに追加'}">${isFav(m)?'★':'☆'}</button>${iconOf(m)?`<img class="avs" src="${esc(iconOf(m))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="nm" title="プロフィールを見る">${esc(m.name)}</span>${typeof regionMark === "function" ? regionMark(m) : ""}${onlineNow(m)?'<span class="onl" title="今は主な浮上時間帯です"></span>':''}${isNew?'<span class="newb">NEW</span>':''}<div class="date">${date}</div></td>
+      <td class="name"><button class="fav${isFav(m)?' on':''}" data-fav="${esc(m.key)}" title="${isFav(m)?'お気に入りから外す':'お気に入りに追加'}">${isFav(m)?'★':'☆'}</button>${iconOf(m)?`<img class="avs" src="${esc(iconOf(m))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:""}<span class="nm" title="プロフィールを見る">${esc(m.name)}</span>${onlineNow(m)?'<span class="onl" title="今は主な浮上時間帯です"></span>':''}${isNew?'<span class="newb">NEW</span>':''}<div class="date">${date}</div></td>
       <td class="pw"><div class="power">${m.power || "–"}</div></td>
       <td class="w">${typeof wIcon==="function"?wIcon(m.main,m.mainCat,"sm"):""}<span class="main">${w(m.main)||"–"}</span>${m.mainCat?`<span class="cat" style="--cc:${catVar(m.mainCat)}" data-cat="${m.mainCat}">${m.mainCat}</span>`:""}${subs?`<div class="subs">${subs}</div>`:""}</td>
       <td class="o other">${esc(m.other)}</td>
@@ -1250,7 +1358,6 @@ $("pickAll").addEventListener("change", e=>{ shown.forEach(m=> e.target.checked 
 $("chips").addEventListener("click", e=>{
   const b = e.target.closest(".chip"); if(!b) return;
   if(b.dataset.favf){ $("favOnly").checked = !$("favOnly").checked; renderChips(); render(); return; }
-  if(b.dataset.rg){ st.region = st.region === b.dataset.rg ? "" : b.dataset.rg; renderChips(); render(); return; }
   const c = b.dataset.cat;
   if(!c) st.cats.clear(); else st.cats.has(c) ? st.cats.delete(c) : st.cats.add(c);
   renderChips(); render();
@@ -1275,7 +1382,7 @@ document.querySelectorAll("input[name=slot]").forEach(r=>r.addEventListener("cha
 $("favOnly").addEventListener("change", renderChips);
 $("clear2").addEventListener("click", ()=>$("clear").click());
 $("clear").addEventListener("click", ()=>{
-  $("q").value=""; $("pmin").value=""; $("pmax").value=""; st.cats.clear(); st.region = "";
+  $("q").value=""; $("pmin").value=""; $("pmax").value=""; st.cats.clear();
   ["andCats","hasX","hasFC","newOnly","pickedOnly","nowOnline","favOnly","staleOnly"].forEach(id=>$(id).checked=false);
   document.querySelector('input[name=slot][value=main]').checked = true; $("sort").value="power:desc";
   renderChips(); render();
@@ -1520,7 +1627,7 @@ function openProfile(m, keepScroll){
       ${avatar(m, "lg")}
       <div style="min-width:0">
         <div class="pf-name">${esc(m.name)}${badgeHtml(m)}</div>
-        <div class="pf-sub">${getMe()===m.key?'<span class="tag me-tag">自分</span>':""}${isFav(m)?'<span class="tag">★ お気に入り</span>':""}${regionOf(m)?`<span class="tag tag-rg rg-${REGION_CLS[regionOf(m)]}">${REGION_LABEL[regionOf(m)]}</span>`:""}${m.mainCat?`<span class="tag">${m.mainCat}使い</span>`:""}${winsOf(m)?`<span class="tag tag-win">${TROPHY_SVG}優勝 ${winsOf(m)}回</span>`:""}${isNew?'<span class="tag">NEW</span>':""}${joinTs(m)?`<span>${fmtD(joinTs(m), true)} 加入（加入から${joinDays(m)}日）</span>`:""}${m.updTs ? `<span>${joinTs(m)?"・":""}${new Date(m.updTs).toLocaleDateString("ja-JP",{year:"numeric",month:"numeric",day:"numeric"})} 更新</span>`:""}${isStale(m)?`<span class="tag tag-stale">最終更新から${staleDays(m)}日</span>`:""}</div>
+        <div class="pf-sub">${getMe()===m.key?'<span class="tag me-tag">自分</span>':""}${isFav(m)?'<span class="tag">★ お気に入り</span>':""}${m.mainCat?`<span class="tag">${m.mainCat}使い</span>`:""}${winsOf(m)?`<span class="tag tag-win">${TROPHY_SVG}優勝 ${winsOf(m)}回</span>`:""}${isNew?'<span class="tag">NEW</span>':""}${joinTs(m)?`<span>${fmtD(joinTs(m), true)} 加入（加入から${joinDays(m)}日）</span>`:""}${m.updTs ? `<span>${joinTs(m)?"・":""}${new Date(m.updTs).toLocaleDateString("ja-JP",{year:"numeric",month:"numeric",day:"numeric"})} 更新</span>`:""}${isStale(m)?`<span class="tag tag-stale">最終更新から${staleDays(m)}日</span>`:""}</div>
       </div>
     </div>
     <div class="pf-contact">
@@ -1569,6 +1676,7 @@ function openProfile(m, keepScroll){
     ${updateSection(m)}
     <div class="pf-actions">
       <button data-act="fav">${isFav(m)?"★ お気に入りから外す":"☆ お気に入りに追加"}</button>
+      ${getMe()===m.key ? `<button data-act="recap">${recapYear()}年の振り返り</button>` : ""}
       <button data-act="card">プロフィール画像を作る</button>
       ${getMe() && getMe()!==m.key && members.some(x=>x.key===getMe()) ? '<button data-act="cmpme">自分と比較</button>' : ''}
       <button data-act="copy">プロフィールをコピー</button>
@@ -1629,6 +1737,7 @@ $("pfback").addEventListener("click", e=>{
     if(act.dataset.act==="form"){ openForm(cur); return; }
     if(act.dataset.act==="fav"){ toggleFav(cur.key); openProfile(cur, true); return; }
     if(act.dataset.act==="card"){ makeCard(cur); return; }
+    if(act.dataset.act==="recap"){ openStory(cur); return; }
     if(act.dataset.act==="cmpme"){ const me = members.find(x=>x.key===getMe()); if(me) openCompare(me, cur); return; }
     if(act.dataset.act==="me"){ setMe(getMe()===cur.key ? "" : cur.key); openProfile(cur, true); toast(getMe() ? "自分として設定しました" : "設定を外しました"); return; }
     if(act.dataset.act==="copy") copy([`${cur.name}（最高パワー ${cur.power||"–"}・${cur.rank}位）`, `メイン：${cur.main||"–"}${cur.mainCat?`（${cur.mainCat}）`:""}`, `サブ：${[cur.sub1,cur.sub2].filter(Boolean).join(" / ")||"–"}`, cur.other?`その他：${cur.other}`:"", cur.xRaw?`X：${cur.xRaw}`:"", cur.fc?`フレコ：${cur.fc}`:""].filter(Boolean).join("\n"), "プロフィールをコピーしました");
@@ -2458,42 +2567,485 @@ TL_ACTS.fteam = a=>{ fesTeam = a.dataset.v; tlRender(); };
 TL_ACTS.fsort = a=>{ fesSort = a.dataset.v; tlRender(); };
 function openFes(){ if(!FES.length){ toast("フェスの記録がありません"); return; } openTool("フェスランキング", "最高フェスパワー・100ケツの順位", fesBody); }
 
-/* ---------- 東西決戦（東日本／西日本） ---------- */
-let REGIONS = {};
-const REGION_LABEL = {"東": "東日本", "西": "西日本"}, REGION_CLS = {"東": "e", "西": "w"};
-function setRegions(list){
-  REGIONS = {}; (list || []).forEach(r=>{ if(r && r[0] && (r[1] === "東" || r[1] === "西")) REGIONS[norm(r[0])] = r[1]; });
-  const b = $("rgBtn"); if(b) b.hidden = !Object.keys(REGIONS).length;
-  if(st.region && !Object.keys(REGIONS).length) st.region = "";
+
+
+/* ---------- 今年の振り返り ---------- */
+/* 1月の間は前の年を振り返る */
+/* 年ごとの集計（シート「2026年集計」など）：{ "2026": { cols:[項目名…], rows:[[名前, 値…], …] } } */
+let SUMMARY = {};
+function setSummary(o){ SUMMARY = o && typeof o === "object" ? o : {}; }
+function summaryOf(m, y){
+  const t = SUMMARY[String(y)]; if(!t || !t.rows) return null;
+  const row = t.rows.find(r=>norm(r[0]) === m.key); if(!row) return null;
+  const num = v => { const x = parseFloat(String(v).normalize("NFKC").replace(/,/g, "")); return isNaN(x) ? null : x; };
+  return t.cols.map((c, i)=>{
+    const v = row[i + 1]; if(v == null || v === "") return null;
+    /* 数字の項目は、集計シートの中での順位（多い順）も出す */
+    const n = num(v); let rank = 0, total = 0;
+    if(n != null && /^[\d.,\s]+[^\d]*$/.test(String(v).normalize("NFKC"))){
+      const all = t.rows.map(r=>num(r[i + 1])).filter(x=>x != null);
+      total = all.length; rank = all.filter(x=>x > n).length + 1;
+    }
+    return { label: c, value: v, rank: total > 1 ? rank : 0, total: total };
+  }).filter(Boolean);
 }
-function regionOf(m){ return (m && REGIONS[m.key]) || ""; }
-function regionMark(m){ const g = regionOf(m); return g ? `<span class="rgm rg-${REGION_CLS[g]}" title="${REGION_LABEL[g]}">${g}</span>` : ""; }
-function regionChips(){
-  if(!Object.keys(REGIONS).length) return "";
-  return ["東","西"].map(g=>`<button class="chip chip-rg rg-${REGION_CLS[g]}${st.region===g?' on':''}" data-rg="${g}" title="${REGION_LABEL[g]}と答えた人だけ表示">${REGION_LABEL[g]}<span class="n">${members.filter(m=>regionOf(m)===g).length}</span></button>`).join("");
+/* 年間集計ファイル（募集・参加の集計と、抱負などの書き込み） */
+let YEARLY = {};
+/* 大会出場（シート「2026大会出場」など。優勝と重なる人は Apps Script 側で除いてある） */
+let ENTRIES = {};
+function setEntries(list){
+  ENTRIES = {};
+  (list || []).forEach((r, idx)=>(r.names || []).forEach((n, i)=>{ const k = norm(n); (ENTRIES[k] = ENTRIES[k] || []).push({ title: r.title, team: r.team || "", date: r.date || "", result: r.result || "", type: "entry", mates: r.names.filter((_, j)=>j !== i), idx: 100000 + idx }); }));
 }
-function regionBody(){
-  const side = g => members.filter(m=>regionOf(m) === g).sort((a,b)=>b.power-a.power);
-  const E = side("東"), W = side("西"), none = members.length - E.length - W.length;
-  const st2 = l => { const p = l.filter(m=>m.power>0).map(m=>m.power); return { n: l.length, avg: p.length ? avg(p) : NaN, top: p.length ? p[0] : NaN, top4: p.length ? avg(p.slice(0, 4)) : NaN }; };
-  const se = st2(E), sw = st2(W), tot = (E.length + W.length) || 1;
-  const col = (g, l, s) => `<div class="rg-side" style="--rc:var(--rg-${REGION_CLS[g]})"><h3>${REGION_LABEL[g]}</h3>
-    <div class="rg-stat"><span><b>${s.n}</b>人</span><span>平均 <b>${fmt(s.avg)}</b></span><span>上位4人の平均 <b>${fmt(s.top4)}</b></span></div>
-    ${l.length ? l.map((m, i)=>`<div class="rg-row"><span class="tl-rk">${i+1}</span><span class="person" data-key="${esc(m.key)}">${avatarSmall(m)}<b>${esc(m.name)}</b></span><span class="p">${m.power || "–"}</span></div>`).join("") : '<div class="tl-empty">まだいません</div>'}</div>`;
-  return `<div class="pf-sec"><p>東西の回答をした人の一覧です。未回答 ${none}人</p>
-      <div class="rg-bar"><i style="width:${E.length/tot*100}%;background:var(--rg-e)"></i><i style="width:${W.length/tot*100}%;background:var(--rg-w)"></i></div>
-      <div class="rg-stat"><span style="color:var(--rg-e)">東日本 <b>${E.length}</b>人</span><span style="color:var(--rg-w)">西日本 <b>${W.length}</b>人</span></div>
-      <div class="tbtns"><button data-tl="rgPick" data-v="東">東日本の人を名簿で選択</button><button data-tl="rgPick" data-v="西">西日本の人を名簿で選択</button></div></div>
-    <div class="rg-cols">${col("東", E, se)}${col("西", W, sw)}</div>`;
+function entriesOf(m){ return (m && ENTRIES[m.key]) || []; }
+function setYearly(o){ YEARLY = o && typeof o === "object" ? o : {}; }
+function yearlyOf(m, y){
+  const Y = YEARLY[String(y)]; if(!Y) return null;
+  const cats = (Y.cats || []).map(c=>{
+    const ps = c.people || [], me = ps.find(p=>norm(p[0]) === m.key);
+    const rankJ = me && me[2] ? ps.filter(p=>p[2] > me[2]).length + 1 : 0;
+    const rankR = me && me[1] ? ps.filter(p=>p[1] > me[1]).length + 1 : 0;
+    return { name: c.name, n: ps.length, total: c.total, me: me ? { r: me[1], j: me[2], m: me[3] || [] } : null, rankJ: rankJ, rankR: rankR };
+  });
+  const posts = (Y.posts || []).map(p=>({ name: p.name, items: p.items.filter(it=>norm(it[0]) === m.key) })).filter(p=>p.items.length);
+  if(!cats.some(c=>c.me) && !posts.length) return null;
+  return { cats: cats, posts: posts };
 }
-TL_ACTS.rgPick = a=>{ members.filter(m=>regionOf(m) === a.dataset.v).forEach(m=>st.picked.add(m.key)); render(); toast(REGION_LABEL[a.dataset.v] + "の人を選択しました"); };
-function openRegion(){ if(!Object.keys(REGIONS).length){ toast("東西の回答がまだありません"); return; } openTool("Ns東西決戦", "東日本・西日本の回答", regionBody); }
+/* 1年間の募集・参加の合計（全カテゴリ合計）と順位。同じ回数は同じ順位 */
+function yearlyRank(m, y){
+  const Y = YEARLY[String(y)]; if(!Y || !Y.cats) return null;
+  const t = {};
+  Y.cats.forEach(c=>(c.people || []).forEach(p=>{ const k = norm(p[0]); const a = t[k] = t[k] || { name: p[0], key: k, r: 0, j: 0 }; a.r += p[1] || 0; a.j += p[2] || 0; }));
+  const list = Object.keys(t).map(k=>{ const a = t[k]; a.s = a.r + a.j; return a; }).filter(a=>a.s > 0);
+  const me = t[m.key]; if(!me || !me.s) return null;
+  const rk = f => 1 + list.filter(a=>f(a) > f(me)).length;
+  const top = list.slice().sort((a,b)=>b.s - a.s || b.j - a.j);
+  return { me: me, n: list.length, sum: rk(a=>a.s), join: me.j ? rk(a=>a.j) : 0, rec: me.r ? rk(a=>a.r) : 0, top: top.map(a=>({ a: a, rank: 1 + list.filter(x=>x.s > a.s).length })) };
+}
+/* イベントの集計（NsFestival など）：自分のポイント・順位・陣営・出た大会・ビンゴ */
+function eventsOf(m, y){
+  const Y = YEARLY[String(y)]; if(!Y || !Y.events) return [];
+  return Y.events.map(ev=>{
+    const ps = (ev.people || []).filter(p=>p[1] > 0), me = (ev.people || []).find(p=>norm(p[0]) === m.key);
+    if(!me) return null;
+    const team = me[2] || "", mates = ps.filter(p=>p[2] === team);
+    const teams = (ev.teams || []).map(t=>{ const l = (ev.people || []).filter(p=>p[2] === t); return { name: t, n: l.length, pt: l.reduce((a,p)=>a + (p[1] || 0), 0) }; });
+    const ts = awDates({ date: ev.period || "" }).ts;
+    return { title: ev.title || "イベント", period: ev.period || "", start: ts[0] || 0, end: ts[ts.length - 1] || 0,
+      pt: me[1] || 0, team: team, n: ps.length, rank: me[1] ? 1 + ps.filter(p=>p[1] > me[1]).length : 0,
+      tn: mates.length, trank: me[1] && team ? 1 + mates.filter(p=>p[1] > me[1]).length : 0, teams: teams,
+      res: (me[3] || []).slice().sort((a,b)=>(b[2] || 0) - (a[2] || 0)), bingo: me[4] || null };
+  }).filter(Boolean);
+}
+const EV_TEAM = ["#2563eb", "#e0303f", "#10b981", "#f59e0b"];
+function eventSection(m, y){
+  return eventsOf(m, y).map(e=>{
+    const tc = t => EV_TEAM[Math.max(0, e.teams.findIndex(x=>x.name === t)) % EV_TEAM.length];
+    return `<div class="pf-sec"><h3>${esc(e.title)}${e.period ? `<span class="fs-sum">${esc(e.period)}</span>` : ""}</h3>
+      <div class="rc-kpis" style="margin-bottom:10px"><div class="rc-k"><div class="k">獲得ポイント</div><div class="v">${e.pt}<small>pt</small></div>${e.rank ? `<div class="s">全体 ${e.rank}位 / ${e.n}人</div>` : ""}</div>
+      ${e.team ? `<div class="rc-k"><div class="k">陣営</div><div class="v" style="font-size:1.1rem;color:${tc(e.team)}">${esc(e.team)}</div>${e.trank ? `<div class="s">陣営内 ${e.trank}位 / ${e.tn}人</div>` : ""}</div>` : ""}
+      ${e.bingo ? `<div class="rc-k"><div class="k">Nsビンゴ</div><div class="v">${e.bingo[0]}<small>列</small></div><div class="s">+${e.bingo[1]}pt</div></div>` : ""}</div>
+      ${e.res.length ? `<div class="rc-tb">${e.res.map(r=>`<div class="rc-tr"><span>${esc(r[0])}</span><span>${r[1] ? `<em class="rc-rk">${esc(r[1])}</em>` : ""}</span><span>+${r[2]}<small>pt</small></span></div>`).join("")}</div>` : ""}</div>`;
+  }).join("");
+}
+function yearlySection(m, y){
+  const d = yearlyOf(m, y); if(!d) return "";
+  const has = d.cats.filter(c=>c.me);
+  let html = "";
+  if(has.length){
+    const R = has.reduce((a,c)=>a + c.me.r, 0), J = has.reduce((a,c)=>a + c.me.j, 0);
+    const rows = has.map(c=>`<div class="rc-tr"><span>${esc(c.name)}</span><span>${c.me.r}<small>回</small>${c.rankR ? `<em class="rc-rk">${c.rankR}位</em>` : ""}</span><span>${c.me.j}<small>回</small>${c.rankJ ? `<em class="rc-rk">${c.rankJ}位</em>` : ""}</span></div>`).join("");
+    /* 月ごとの回数（募集＋参加、全カテゴリの合計） */
+    const mon = Array.from({length: 12}, (_, i)=>has.reduce((a,c)=>{ const x = c.me.m[i] || [0, 0]; return a + x[0] + x[1]; }, 0));
+    const mx = Math.max.apply(null, mon), best = mon.indexOf(mx), nowM = new Date().getFullYear() === y ? new Date().getMonth() : 11;
+    const bars = mx ? `<div class="rc-mon">${mon.map((v, i)=>`<div class="rc-mb${i === best ? " on" : ""}${i > nowM ? " fut" : ""}" title="${i+1}月：${v}回"><i style="height:${v / mx * 100}%"></i><b>${v || ""}</b><span>${i+1}</span></div>`).join("")}</div><p class="rc-empty" style="margin:6px 0 0">いちばん動いたのは <b>${best+1}月</b>（${mx}回）</p>` : "";
+    html += `<div class="pf-sec"><h3>${y}年の募集・参加</h3>
+      <div class="rc-kpis" style="margin-bottom:10px"><div class="rc-k"><div class="k">募集した回数</div><div class="v">${R}<small>回</small></div></div><div class="rc-k"><div class="k">参加した回数</div><div class="v">${J}<small>回</small></div></div></div>
+      ${(()=>{ const rk = yearlyRank(m, y); return rk ? `<div class="rc-tb" style="margin-bottom:10px"><div class="rc-tr rc-th"><span>1年間の合計</span><span>募集＋参加</span><span>順位</span></div><div class="rc-tr"><span>全部の合計</span><span>${rk.me.s}<small>回</small></span><span><em class="rc-rk">${rk.sum}位</em><small> / ${rk.n}人</small></span></div><div class="rc-tr"><span>参加の合計</span><span>${rk.me.j}<small>回</small></span><span>${rk.join ? `<em class="rc-rk">${rk.join}位</em>` : "–"}</span></div><div class="rc-tr"><span>募集の合計</span><span>${rk.me.r}<small>回</small></span><span>${rk.rec ? `<em class="rc-rk">${rk.rec}位</em>` : "–"}</span></div></div>` : ""; })()}
+      <div class="rc-tb"><div class="rc-tr rc-th"><span></span><span>募集</span><span>参加</span></div>${rows}</div>
+      <p class="rc-empty" style="margin:6px 0 10px">順位は、それぞれの集計の中で多い順です。</p>${bars}</div>`;
+  }
+  d.posts.forEach(p=>{
+    html += `<div class="pf-sec"><h3>${esc(p.name)}</h3><div class="rc-posts">${p.items.map(it=>`<blockquote class="rc-q">${esc(it[2]).replace(/\n/g, "<br>")}${it[1] ? `<small>${esc(it[1].replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/, ""))}</small>` : ""}</blockquote>`).join("")}</div></div>`;
+  });
+  return html;
+}
+function recapYear(){ const n = new Date(); return n.getMonth() === 0 ? n.getFullYear() - 1 : n.getFullYear(); }
+function inYear(t, y){ return !!t && new Date(t).getFullYear() === y; }
+function openMyRecap(){
+  const me = members.find(x=>x.key === getMe());
+  if(me){ openStory(me); return; }
+  toast("今年の振り返りは本人だけが見られます。自分の個人ページで「これは自分です」を押してから開いてください");
+}
+function recapData(m, y){
+  const W = ["main","sub1","sub2"], WL = {main:"メイン", sub1:"サブ1", sub2:"サブ2"};
+  /* XP：今年の記録（10/1 より前の記録は名簿を始めた日の値として扱う） */
+  const xs = xpRecords(m).filter(p=>inYear(p.ts, y));
+  const peak = xs.length ? xs.reduce((a,b)=>b.power > a.power ? b : a) : null;
+  const first = xs[0] || null, last = xs[xs.length-1] || null;
+  /* 持ちブキの変遷 */
+  const wEv = []; let regIn = false;
+  (m.log || []).forEach((l, i)=>{
+    if(!inYear(l.ts, y)) return;
+    if(i === 0){ regIn = true; const w = {}; l.changes.forEach(c=>{ if(W.indexOf(c.f) >= 0) w[c.f] = c.to; }); wEv.push({ ts: l.ts, reg: true, w: w }); return; }
+    const ch = l.changes.filter(c=>W.indexOf(c.f) >= 0);
+    if(ch.length) wEv.push({ ts: l.ts, ch: ch });
+  });
+  const updates = (m.log || []).filter((l, i)=>i > 0 && inYear(l.ts, y)).length;
+  /* 大会・フェス */
+  const aw = awardsOf(m).concat(entriesOf(m)).filter(a=>inYear(awTs(a), y)).sort((a,b)=>awTs(a) - awTs(b));
+  const wins = aw.filter(a=>a.type === "win").length;
+  const fs = (typeof fesOf === "function" ? fesOf(m) : []).filter(x=>{ const d = parseYMD(x.f.date) || x.f.start; return inYear(d, y); });
+  const jt = joinTs(m);
+  return { y: y, xs: xs, peak: peak, first: first, last: last, wEv: wEv, regIn: regIn, updates: updates, aw: aw, wins: wins, fs: fs, jt: jt, WL: WL };
+}
+function recapXpChart(xs, y){
+  if(xs.length < 2) return "";
+  const Wd = 600, H = 170, L = 44, R = 50, T = 18, B = 26;
+  const t0 = Math.min(xs[0].ts, new Date(y, 0, 1).getTime() > xs[0].ts ? xs[0].ts : xs[0].ts), t1 = Math.max(xs[xs.length-1].ts, Math.min(Date.now(), new Date(y, 11, 31).getTime()));
+  const ps = xs.map(p=>p.power), lo = Math.floor((Math.min.apply(null, ps) - 20) / 50) * 50, hi = Math.ceil((Math.max.apply(null, ps) + 20) / 50) * 50;
+  const X = t => L + (t1 === t0 ? 0 : (t - t0) / (t1 - t0)) * (Wd - L - R), Y = v => T + (hi - v) / (hi - lo || 1) * (H - T - B);
+  const pts = xs.map(p=>[X(p.ts), Y(p.power)]);
+  pts.push([X(t1), pts[pts.length-1][1]]);
+  const line = pts.map((p, i)=>(i ? "L" : "M") + p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const area = line + " L" + pts[pts.length-1][0].toFixed(1) + "," + (H - B) + " L" + pts[0][0].toFixed(1) + "," + (H - B) + " Z";
+  const pk = xs.reduce((a,b)=>b.power > a.power ? b : a);
+  return `<div class="rc-xp"><svg viewBox="0 0 ${Wd} ${H}" role="img" aria-label="今年のXPの推移">
+    <text x="${L-6}" y="${Y(hi)+4}" text-anchor="end">${hi}</text><text x="${L-6}" y="${Y(lo)+4}" text-anchor="end">${lo}</text>
+    <path class="ar" d="${area}"/><path class="ln" d="${line}"/>
+    <circle class="pk" cx="${X(pk.ts)}" cy="${Y(pk.power)}" r="5"/><text x="${Math.min(X(pk.ts), Wd - R)}" y="${Y(pk.power)-10}" text-anchor="middle" style="fill:var(--rcc)">最高 ${pk.power}</text>
+    <text x="${L}" y="${H-6}">${pk.early && xs[0].early ? "10/1" : fmtD(xs[0].ts)}</text><text x="${Wd-R}" y="${H-6}" text-anchor="end">${t1 >= Date.now() - DAY ? "今日" : fmtD(t1)}</text>
+  </svg></div>`;
+}
+function recapBody(m){
+  const y = recapYear(), d = recapData(m, y), th = memberTheme(m);
+  const color = th ? th.acc : (cssVar("--c-" + (CAT_KEY[m.mainCat] || "none")) || "#5b3cf5");
+  const fmtP = p => p ? (p.early ? "10/1" : fmtD(p.ts)) : "";
+  const growth = d.first && d.peak ? d.peak.power - d.first.power : 0;
+  const joinedThisYear = inYear(d.jt, y), jd = joinDays(m);
+  const k = (label, v, sub) => `<div class="rc-k"><div class="k">${label}</div><div class="v">${v}</div>${sub ? `<div class="s">${sub}</div>` : ""}</div>`;
+  const kpis = [
+    k("今年の最高XP", d.peak ? d.peak.power : "–", d.peak ? fmtP(d.peak) + " に記録" : "記録なし"),
+    k("XPの伸び", growth > 0 ? "+" + fmt(growth) : "±0", d.first && d.first !== d.peak ? d.first.power + " → " + d.peak.power : ""),
+    k("サーバー内大会", d.aw.length ? `出場 ${d.aw.length}<small>回</small>` : "–", d.wins ? "うち優勝 " + d.wins + "回" : ""),
+    k("フェス参加", d.fs.length ? d.fs.length + "<small>回</small>" : "–", d.fs.length ? "最高 " + fmt(Math.max.apply(null, d.fs.map(x=>x.r.power || 0))) : ""),
+    k("名簿の更新", d.updates + "<small>回</small>", d.regIn ? fmtD(m.ts) + " に登録" : ""),
+    jd != null ? k(joinedThisYear ? "今年加入" : "加入から", jd + "<small>日</small>", fmtD(d.jt, true) + " 加入") : ""
+  ].join("");
+  /* 持ちブキの変遷 */
+  const wl = w => w ? `<span>${wIcon(w, catOf(w), "xs")}${esc(w)}</span>` : `<s>なし</s>`;
+  const wEv = d.wEv.map(e=>{
+    if(e.reg) return `<div class="rc-ev"><div class="d">${fmtD(e.ts, true)}・名簿に登録</div>${["main","sub1","sub2"].filter(f=>e.w[f]).map(f=>`<div class="t"><small class="rc-sl">${d.WL[f]}</small>${wl(e.w[f])}</div>`).join("") || '<div class="t">（ブキ未登録）</div>'}</div>`;
+    return `<div class="rc-ev"><div class="d">${fmtD(e.ts, true)}</div>${e.ch.map(c=>`<div class="t"><small class="rc-sl">${d.WL[c.f]}</small>${wl(c.from)}<span class="arr">→</span>${wl(c.to)}</div>`).join("")}</div>`;
+  }).join("");
+  const now = `<div class="rc-ev"><div class="d">今</div>${["main","sub1","sub2"].filter(f=>m[f]).map(f=>`<div class="t"><small class="rc-sl">${d.WL[f]}</small>${wl(m[f])}</div>`).join("") || '<div class="t">（ブキ未登録）</div>'}</div>`;
+  const weaponSec = `<div class="pf-sec"><h3>持ちブキの変遷</h3>${d.wEv.length ? `<div class="rc-tl">${wEv}${d.wEv.length > 1 || !d.wEv[0].reg ? now : ""}</div>` + (d.wEv.some(e=>!e.reg) ? "" : `<p class="rc-empty" style="margin:8px 0 0">今年は持ちブキを変えていません。</p>`) : `<p class="rc-empty">今年は持ちブキの変更がありません。</p><div class="rc-tl">${now}</div>`}</div>`;
+  /* XP */
+  const xpSec = `<div class="pf-sec"><h3>XPの推移</h3>${d.xs.length >= 2 ? recapXpChart(d.xs, y) + `<div class="rc-tl" style="margin-top:10px">${d.xs.map(p=>`<div class="rc-ev"><div class="d">${fmtP(p)}</div><div class="t">${p.power}${p === d.peak ? ' <span class="tag-win" style="font-size:.7rem;padding:0 6px;border-radius:999px">最高</span>' : ""}</div></div>`).join("")}</div>` : d.xs.length ? `<p class="rc-empty">今年の記録は1回（${fmtP(d.xs[0])}：${d.xs[0].power}）です。</p>` : `<p class="rc-empty">今年のXPの記録がありません。</p>`}</div>`;
+  /* 大会 */
+  const awSec = `<div class="pf-sec"><h3>サーバー内大会</h3>${d.aw.length ? `<div class="rc-tl">${d.aw.map(a=>`<div class="rc-ev"><div class="d">${esc(awDateText(a))}</div><div class="t">${a.type === "win" ? `<span class="aw-ic">${TROPHY_SVG}</span>` : ""}<b>${esc(a.title)}</b>${a.team ? `<span class="aw-tg">${esc(a.team)}</span>` : ""}${a.result ? `<span class="rc-rk">${esc(a.result)}</span>` : ""}</div>${a.mates.length ? `<div class="d" style="font-weight:500">メンバー：${a.mates.map(esc).join("、")}</div>` : ""}</div>`).join("")}</div>` : `<p class="rc-empty">今年のサーバー内大会の記録はありません。</p>`}</div>`;
+  /* フェス */
+  const fsSec = d.fs.length ? `<div class="pf-sec"><h3>フェス</h3><div class="rc-tl">${d.fs.map(x=>`<div class="rc-ev"><div class="d">${esc(fesDate(x.f))}</div><div class="t">${esc(x.f.title)}${fesChip(x.f, x.r.team)}</div><div class="d" style="font-weight:500">${x.r.power ? "最高フェスパワー " + fmt(x.r.power) : ""}${x.r.k100 ? "・100ケツ " + x.r.k100 + "位" : ""}${x.all ? "・全体 " + x.all + "位" : ""}</div></div>`).join("")}</div></div>` : "";
+  const bdg = badgesOf(m), sm = summaryOf(m, y);
+  const smSec = sm && sm.length ? `<div class="pf-sec"><h3>${y}年の集計</h3><div class="rc-kpis">${sm.map(x=>`<div class="rc-k"><div class="k">${esc(x.label)}</div><div class="v"${String(x.value).length > 6 ? ' style="font-size:1rem;line-height:1.45"' : ""}>${esc(x.value)}</div>${x.rank ? `<div class="s">${x.rank}位 / ${x.total}人</div>` : ""}</div>`).join("")}</div></div>` : "";
+  return `<div class="rc-hero${th && th.light ? " lt" : ""}" style="--rcc:${th ? th.base : color}">${avatar(m, "md")}<div><div class="yr">${y} YEAR IN REVIEW</div><div class="nm">${esc(m.name)}</div><div class="sub">${y}年の振り返り</div></div></div>
+    <div class="rc-kpis">${kpis}</div>
+    <div style="display:grid;gap:14px;--rcc:${color}">${smSec}${yearlySection(m, y)}${eventSection(m, y)}${xpSec}${weaponSec}${awSec}${fsSec}
+    ${bdg.length ? `<div class="pf-sec"><h3>持っているバッジ</h3><div class="cf-badges">${bdg.map(b=>`<span class="cf-bdg" style="cursor:default"><img src="${esc(b.url)}" alt="" onerror="this.style.visibility='hidden'">${esc(b.name || b.desc || "バッジ")}</span>`).join("")}</div></div>` : ""}</div>
+    <div class="rc-foot">名簿の記録は 2026/10/1 から。それより前のXPは、名簿に登録したときの値として扱っています。</div>`;
+}
+function openRecap(m){ if(!m || m.key !== getMe()){ toast("今年の振り返りは本人だけが見られます"); return; } openTool(recapYear() + "年の振り返り", esc(m.name), ()=>recapBody(m)); }
+
+
+/* ---------- 今年の振り返り：記念画像（1080×1350） ---------- */
+function memorialImage(m, comment){
+  const S = storyData(m), d = S.d, y = S.y, rk = yearlyRank(m, y), ev = (S.evs || [])[0];
+  const th = memberTheme(m), base = normColor(th ? th.base : cssVar("--c-" + (CAT_KEY[m.mainCat] || "none"))) || "#5b3cf5";
+  const light = lum(base) > .55, INK = light ? "#15171c" : "#ffffff", SUB = light ? "rgba(21,23,28,.7)" : "rgba(255,255,255,.78)";
+  const W = 1080, cv = document.createElement("canvas"); let H = 1350; cv.width = W; cv.height = H;
+  const ctx = cv.getContext("2d"), font = (w, s) => { ctx.font = `${w} ${s}px ${CARD_FF}`; };
+  const draw = arr => {
+    const photo = arr[0], icon = arr[1];
+    /* 一言があるときは、その分だけ画像を縦に伸ばす */
+    const cmt = String(comment || "").trim();
+    font(800, 36); const ls = cmt ? wrapLines(ctx, cmt, W - 160 - 72, 2) : [], bh = ls.length ? 40 + ls.length * 48 : 0, sh = bh ? bh + 22 : 0;
+    H = 1350 + sh; cv.height = H;
+    /* 背景 */
+    const g = ctx.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, base); g.addColorStop(1, shade(base, .65));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = "rgba(255,255,255,.13)"; ctx.beginPath(); ctx.arc(W - 60, 80, 330, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.arc(70, H - 160, 260, 0, Math.PI * 2); ctx.fill();
+    ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+    /* 見出し・アイコン・名前 */
+    ctx.fillStyle = SUB; font(800, 30); ctx.fillText(`${y} YEAR IN REVIEW`, 80, 120);
+    ctx.fillStyle = "#fff"; rr(ctx, 80, 160, 200, 200, 52); ctx.fill();
+    if(photo){ const s = Math.min(photo.width, photo.height); ctx.save(); rr(ctx, 88, 168, 184, 184, 46); ctx.clip(); ctx.drawImage(photo, (photo.width - s) / 2, (photo.height - s) / 2, s, s, 88, 168, 184, 184); ctx.restore(); }
+    else if(icon) ctx.drawImage(icon, 115, 195, 130, 130);
+    ctx.fillStyle = INK; fitText(ctx, m.name, 680, 88, 900); ctx.fillText(m.name, 320, 262);
+    ctx.fillStyle = SUB; font(700, 36); ctx.fillText(`${y}年の記録`, 324, 322);
+    /* 一言（最大2行） */
+    if(bh){
+      font(800, 36);
+      ctx.fillStyle = light ? "rgba(255,255,255,.55)" : "rgba(255,255,255,.16)"; rr(ctx, 80, 396, W - 160, bh, 30); ctx.fill();
+      ctx.fillStyle = INK; rr(ctx, 80, 396, 10, bh, 5); ctx.fill();
+      ls.forEach((l, i)=>ctx.fillText(l, 116, 396 + 58 + i * 48));
+    }
+    /* 数字のタイル（最大6つ） */
+    const tiles = [];
+    if(d.peak) tiles.push(["今年の最高XP", String(d.peak.power), ""]);
+    if(rk) tiles.push(["募集・参加", rk.me.s + "回", `合計 ${rk.sum}位 / ${rk.n}人`]);
+    else if(S.J) tiles.push(["参加した回数", S.J + "回", ""]);
+    if(d.aw.length) tiles.push(["サーバー内大会", "出場" + d.aw.length + "回", d.wins ? `うち優勝 ${d.wins}回` : ""]);
+    if(ev) tiles.push([ev.title, ev.pt + "pt", [ev.rank ? `全体 ${ev.rank}位` : "", ev.team ? ev.team + "陣営" : ""].filter(Boolean).join("・")]);
+    if(d.fs.length) tiles.push(["フェス参加", d.fs.length + "回", ""]);
+    if(joinDays(m) != null) tiles.push([inYear(d.jt, y) ? "今年加入" : "加入から", joinDays(m) + "日", ""]);
+    const tw = 440, tg = 40, th2 = 160, tx = i => 80 + (i % 2) * (tw + tg), ty = i => 400 + sh + Math.floor(i / 2) * (th2 + 22);
+    tiles.slice(0, 6).forEach((t, i)=>{
+      ctx.fillStyle = light ? "rgba(255,255,255,.5)" : "rgba(255,255,255,.14)"; rr(ctx, tx(i), ty(i), tw, th2, 34); ctx.fill();
+      ctx.fillStyle = SUB; fitText(ctx, t[0], tw - 64, 28, 800); ctx.fillText(t[0], tx(i) + 32, ty(i) + 48);
+      ctx.fillStyle = INK; fitText(ctx, t[1], tw - 64, 58, 900); ctx.fillText(t[1], tx(i) + 32, ty(i) + 106);
+      if(t[2]){ ctx.fillStyle = SUB; fitText(ctx, t[2], tw - 64, 26, 700); ctx.fillText(t[2], tx(i) + 32, ty(i) + 142); }
+    });
+    /* 月ごとの棒グラフ */
+    const rows = Math.ceil(Math.min(tiles.length, 6) / 2), cy0 = 400 + sh + rows * (th2 + 22) + 24;
+    const score = S.months.map((x, i)=>(S.act[i] || 0) + x.items.length), mx = Math.max.apply(null, score.concat([0]));
+    if(mx){
+      const bi = score.indexOf(mx), ch = Math.max(80, Math.min(300, H - 130 - cy0 - 80)), bw = (W - 160) / 12;
+      ctx.fillStyle = SUB; font(800, 28); ctx.fillText(`いちばん動いたのは ${bi + 1}月`, 80, cy0 + 30);
+      score.forEach((v, i)=>{
+        const h = Math.max(6, v / mx * ch), x = 80 + i * bw + 6, yb = cy0 + 60 + ch;
+        ctx.fillStyle = i === bi ? INK : (light ? "rgba(21,23,28,.28)" : "rgba(255,255,255,.4)"); rr(ctx, x, yb - h, bw - 12, h, Math.min(10, h / 2)); ctx.fill();
+        ctx.fillStyle = SUB; font(700, 22); ctx.textAlign = "center"; ctx.fillText(String(i + 1), x + (bw - 12) / 2, yb + 34); ctx.textAlign = "left";
+      });
+    }
+    /* フッター */
+    ctx.fillStyle = SUB; font(700, 26); ctx.fillText("NexuSquid メンバー名簿", 80, H - 64);
+    ctx.textAlign = "right"; ctx.fillText(fmtD(Date.now(), true), W - 80, H - 64); ctx.textAlign = "left";
+    return new Promise(res=>cv.toBlob(res, "image/png"));
+  };
+  const run = () => Promise.all([loadImg(iconOf(m)), svgImg(ICONS[CAT_KEY[m.mainCat] || "none"], cssVar("--c-" + (CAT_KEY[m.mainCat] || "none")) || base)]).then(draw);
+  return (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(run);
+}
+function openMemorial(){
+  if(!ST) return;
+  const m = ST.m, st = $("st");
+  clearTimeout(ST.t); ST.paused = true;
+  let box = st.querySelector(".st-img");
+  if(!box){ box = document.createElement("div"); box.className = "st-img"; st.appendChild(box); }
+  let memo = ""; try{ memo = localStorage.getItem("nsMemo_" + m.key) || ""; }catch(_e){}
+  box.innerHTML = `<div class="st-k">記念画像</div><div class="st-imgw"><span>作成中…</span></div>
+    <label class="st-cm"><span>一言（40文字まで・入れなくてもOK）</span><input type="text" id="stMemo" maxlength="40" placeholder="例：来年はXP2700を目指す！" value="${esc(memo)}"></label>
+    <div class="st-btns"><a class="st-dl" download="${esc(m.name)}_${recapYear()}年の振り返り.png" hidden>画像を保存</a><button data-st="copyimg" hidden>画像をコピー</button><button data-st="share" hidden>共有する</button><button data-st="imgclose" class="sub">戻る</button></div>
+    <div class="st-p" style="font-size:.8rem">スマホでは画像を長押しして保存することもできます。</div>`;
+  const make = () => memorialImage(m, ($("stMemo") || {}).value).then(blob=>{
+    if(!ST || !blob){ toast("画像を作れませんでした"); return; }
+    if(ST.imgUrl) URL.revokeObjectURL(ST.imgUrl);
+    ST.imgUrl = URL.createObjectURL(blob);
+    ST.imgBlob = blob;
+    box.querySelector("[data-st=copyimg]").hidden = !(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write);
+    ST.imgFile = typeof File === "function" ? new File([blob], m.name + "_" + recapYear() + "年の振り返り.png", { type: "image/png" }) : null;
+    box.querySelector(".st-imgw").innerHTML = `<img src="${ST.imgUrl}" alt="${esc(m.name)}の${recapYear()}年の振り返り">`;
+    const a = box.querySelector(".st-dl"); a.href = ST.imgUrl; a.hidden = false;
+    box.querySelector("[data-st=share]").hidden = !(ST.imgFile && navigator.canShare && navigator.canShare({ files: [ST.imgFile] }));
+  });
+  make();
+  let t = 0;
+  $("stMemo").addEventListener("input", e=>{ clearTimeout(t); t = setTimeout(()=>{ try{ localStorage.setItem("nsMemo_" + m.key, e.target.value); }catch(_e){} make(); }, 400); });
+}
+/* ---------- 今年の振り返り：ストーリー表示（本人のみ） ---------- */
+let ST = null;
+function stMonth(t, y){ return t && new Date(t).getFullYear() === y ? new Date(t).getMonth() : -1; }
+function storyData(m){
+  const y = recapYear(), d = recapData(m, y), yl = yearlyOf(m, y), sm = summaryOf(m, y);
+  const lastM = new Date().getFullYear() === y ? new Date().getMonth() : 11;
+  const months = Array.from({length: 12}, (_, i)=>({ i: i, act: [], items: [] }));
+  /* 募集・参加（年間集計ファイル） */
+  if(yl) yl.cats.filter(c=>c.me).forEach(c=>(c.me.m || []).forEach((x, i)=>{ if(!x || (!x[0] && !x[1])) return; months[i].act.push({ name: c.name, r: x[0], j: x[1] }); }));
+  /* XP */
+  let best = 0;
+  d.xs.forEach((p, idx)=>{
+    const i = p.early ? 9 : stMonth(p.ts, y); if(i < 0) return;
+    const prev = idx ? d.xs[idx-1].power : 0, up = prev && p.power > prev, rec = p.power > best;
+    if(rec) best = p.power;
+    months[i].items.push({ ic: "XP", t: `XP <b>${p.power}</b>${up ? `（+${fmt(p.power - prev)}）` : ""}`, s: rec && idx ? "今年の最高を更新！" : (p.early ? "名簿をはじめた日の記録" : fmtD(p.ts)) });
+  });
+  /* 持ちブキ */
+  d.wEv.forEach(e=>{
+    const i = stMonth(e.ts, y); if(i < 0) return;
+    if(e.reg){ const w = e.w.main; months[i].items.push({ ic: "★", t: `名簿に登録${w ? `：<b>${esc(w)}</b>` : ""}`, s: fmtD(e.ts) }); }
+    else e.ch.forEach(c=>{ const w = c.to || c.from; months[i].items.push({ ic: wIcon(w, catOf(w), "xs"), t: `${d.WL[c.f]}を <b>${esc(c.to || "なし")}</b> に`, s: c.from ? "前：" + esc(c.from) : "" }); });
+  });
+  /* サーバー内大会 */
+  d.aw.forEach(a=>{ const i = stMonth(awTs(a), y); if(i < 0) return; months[i].items.push({ ic: a.type === "entry" ? "大" : TROPHY_SVG, t: `<b>${esc(a.title)}</b>${a.result ? `　${esc(a.result)}` : ""}`, s: [a.team, awDateText(a)].filter(Boolean).map(esc).join("・") }); });
+  /* フェス */
+  d.fs.forEach(x=>{ const i = stMonth(parseYMD(x.f.date) || x.f.start, y); if(i < 0) return; months[i].items.push({ ic: "F", t: `フェス「${esc(x.f.title)}」${x.r.team ? "・" + esc(x.r.team) : ""}`, s: [x.r.power ? "最高 " + fmt(x.r.power) : "", x.r.k100 ? "100ケツ " + x.r.k100 + "位" : ""].filter(Boolean).join("・") }); });
+  /* 書き込み（抱負・願い事など） */
+  const posts = yl ? yl.posts : [];
+  posts.forEach(p=>p.items.forEach(it=>{ const i = stMonth(parseYMD(it[1]), y); if(i < 0) return; months[i].items.push({ ic: "✎", t: esc(it[2]).replace(/\n/g, "<br>"), s: esc(p.name) }); }));
+  /* イベント（NsFestival など）：終わった月に結果を出す */
+  const evs = eventsOf(m, y);
+  evs.forEach(e=>{ const i = stMonth(e.end || e.start, y); if(i < 0) return; months[i].items.push({ ic: "★", t: `<b>${esc(e.title)}</b>　${e.pt}pt${e.rank ? `（${e.rank}位）` : ""}`, s: [e.period, e.team ? e.team + "陣営" : ""].filter(Boolean).map(esc).join("・") }); });
+  /* 加入 */
+  if(inYear(d.jt, y)){ const i = stMonth(d.jt, y); months[i].items.unshift({ ic: "Ns", t: "<b>NexuSquid に加入</b>", s: fmtD(d.jt, true) }); }
+  const act = months.map(x=>x.act.reduce((a,c)=>a + c.r + c.j, 0));
+  const has = yl ? yl.cats.filter(c=>c.me) : [];
+  /* メンバー全体の、月ごとの募集＋参加の回数（同じ人はカテゴリをまたいで合計） */
+  const Y = YEARLY[String(y)], tot = {};
+  ((Y && Y.cats) || []).forEach(c=>(c.people || []).forEach(p=>{ const k = norm(p[0]); const a = tot[k] = tot[k] || Array(12).fill(0); (p[3] || []).forEach((x, i)=>{ if(x) a[i] += (x[0] || 0) + (x[1] || 0); }); }));
+  months.forEach((mo, i)=>{ mo.all = Object.keys(tot).map(k=>tot[k][i]).filter(v=>v > 0); mo.mine = (tot[m.key] || [])[i] || 0; });
+  return { y: y, d: d, sm: sm, posts: posts, evs: evs, months: months.slice(0, lastM + 1), act: act.slice(0, lastM + 1),
+    R: has.reduce((a,c)=>a + c.me.r, 0), J: has.reduce((a,c)=>a + c.me.j, 0) };
+}
+function storySlides(m){
+  const S = storyData(m), d = S.d, y = S.y, out = [];
+  const ph = () => iconOf(m) ? `<img src="${esc(iconOf(m))}" alt="">` : wIcon(m.main, m.mainCat, "lg");
+  const num = (n, unit) => `<span data-count="${n}">${n}</span>${unit ? `<small>${unit}</small>` : ""}`;
+  /* 表紙 */
+  out.push(`<div class="st-k" style="--i:0">${y} YEAR IN REVIEW</div><div class="st-av" style="--i:1">${ph()}</div><div class="st-h" style="--i:2">${esc(m.name)}の<br>${y}年</div><div class="st-p" style="--i:3">今年の名簿の記録を、月ごとにふり返ります。</div><div class="st-tap">タップして進む</div>`);
+  /* 数字 */
+  const g = [];
+  if(d.peak) g.push(`<div class="st-card"><div class="k">今年の最高XP</div><div class="v">${num(d.peak.power)}</div><div class="s">${d.peak.early ? "10/1" : fmtD(d.peak.ts)}</div></div>`);
+  if(S.J) g.push(`<div class="st-card"><div class="k">参加した回数</div><div class="v">${num(S.J, "回")}</div></div>`);
+  if(S.R) g.push(`<div class="st-card"><div class="k">募集した回数</div><div class="v">${num(S.R, "回")}</div></div>`);
+  if(d.aw.length) g.push(`<div class="st-card"><div class="k">サーバー内大会の出場</div><div class="v">${num(d.aw.length, "回")}</div>${d.wins ? `<div class="s">うち優勝 ${d.wins}回</div>` : ""}</div>`);
+  if(d.fs.length) g.push(`<div class="st-card"><div class="k">フェス参加</div><div class="v">${num(d.fs.length, "回")}</div></div>`);
+  if(joinDays(m) != null) g.push(`<div class="st-card"><div class="k">${inYear(d.jt, y) ? "今年加入" : "加入から"}</div><div class="v">${num(joinDays(m), "日")}</div></div>`);
+  if(g.length) out.push(`<div class="st-k" style="--i:0">数字で見る${y}年</div><div class="st-grid" style="--i:1">${g.join("")}</div>`);
+  /* 募集・参加ランキング */
+  const rk = yearlyRank(m, y);
+  if(rk){
+    const show = rk.top.slice(0, 5), inTop = show.some(x=>x.a.key === m.key);
+    const row = x => `<div class="st-rr${x.a.key === m.key ? " me" : ""}"><span class="r">${x.rank}</span><span class="n">${x.a.key === m.key ? "あなた" : esc(x.a.name)}</span><span class="v">${x.a.s}<small>回</small></span></div>`;
+    out.push(`<div class="st-k" style="--i:0">募集・参加ランキング</div>
+      <div class="st-h" style="--i:1">1年間の合計で<br><span data-count="${rk.sum}">${rk.sum}</span>位</div>
+      <div class="st-p" style="--i:2">募集・参加した${rk.n}人の中で。募集＋参加 ${rk.me.s}回</div>
+      <div class="st-grid" style="--i:3"><div class="st-card"><div class="k">参加の合計</div><div class="v">${rk.join ? rk.join + "<small>位</small>" : "–"}</div><div class="s">${rk.me.j}回</div></div><div class="st-card"><div class="k">募集の合計</div><div class="v">${rk.rec ? rk.rec + "<small>位</small>" : "–"}</div><div class="s">${rk.me.r}回</div></div></div>
+      <div class="st-rank" style="--i:4">${show.map(row).join("")}${inTop ? "" : `<div class="st-rr gap">…</div>` + row(rk.top.find(x=>x.a.key === m.key))}</div>`);
+  }
+  /* 月ごとのグラフ */
+  const score = S.months.map((x, i)=>(S.act[i] || 0) + x.items.length);
+  const mx = Math.max.apply(null, score.concat([0]));
+  if(mx){
+    const bi = score.indexOf(mx);
+    out.push(`<div class="st-k" style="--i:0">月ごとの動き</div><div class="st-h" style="--i:1">いちばん動いたのは<br>${bi+1}月</div>
+      <div class="st-chart" style="--i:2">${score.map((v, i)=>`<div class="${i === bi ? "best" : ""}"><b>${v || ""}</b><i style="height:${Math.max(3, v / mx * 100)}%;transition-delay:${(.5 + i * .06).toFixed(2)}s"></i><span>${i+1}</span></div>`).join("")}</div>
+      <div class="st-p" style="--i:3">募集・参加の回数と、名簿の出来事の数を合わせています。</div>`);
+  }
+  /* 月ごと */
+  S.months.forEach((mo, i)=>{
+    const tot = mo.act.reduce((a,c)=>a + c.r + c.j, 0);
+    const actLine = mo.act.length ? `<div class="st-it"><span class="ic">${tot}</span><span>${mo.act.map(c=>`${esc(c.name)}　${c.j ? `参加 <b>${c.j}</b>` : ""}${c.j && c.r ? "・" : ""}${c.r ? `募集 <b>${c.r}</b>` : ""}`).join("<br>")}<small>募集・参加の回数</small></span></div>` : "";
+    const items = mo.items.map(it=>`<div class="st-it"><span class="ic">${it.ic}</span><span>${it.t}${it.s ? `<small>${it.s}</small>` : ""}</span></div>`).join("");
+    out.push(`<div class="st-k" style="--i:0">${y}</div><div class="st-mon" style="--i:1">${i+1}<small>月</small></div>
+      ${stHist(mo)}
+      ${actLine || items ? `<div class="st-list" style="--i:3">${actLine}${items}</div>` : `<div class="st-quiet" style="--i:2">この月の記録はありません。<br>ひと休みの月。</div>`}`);
+  });
+  /* イベント */
+  (S.evs || []).forEach(e=>{
+    const tmax = Math.max.apply(null, e.teams.map(t=>t.pt).concat([1]));
+    out.push(`<div class="st-k" style="--i:0">${esc(e.title)}</div>
+      ${e.period ? `<div class="st-p" style="--i:1;margin-top:-8px">${esc(e.period)}</div>` : ""}
+      <div class="st-h" style="--i:2"><span data-count="${e.pt}">${e.pt}</span>pt 獲得</div>
+      <div class="st-p" style="--i:3">${e.rank ? `全体 <b>${e.rank}位</b> / ${e.n}人` : ""}${e.team ? `　${esc(e.team)}陣営${e.trank ? ` <b>${e.trank}位</b>` : ""}` : ""}</div>
+      ${e.teams.length > 1 ? `<div class="st-rank" style="--i:4">${e.teams.map(t=>`<div class="st-rr${t.name === e.team ? " me" : ""}"><span class="n">${esc(t.name)}</span><span class="st-tb"><i style="width:${t.pt / tmax * 100}%"></i></span><span class="v">${t.pt}<small>pt</small></span></div>`).join("")}</div>` : ""}
+      ${e.res.length || e.bingo ? `<div class="st-list" style="--i:5">${e.res.slice(0, 6).map(r=>`<div class="st-it"><span class="ic">+${r[2]}</span><span><b>${esc(r[0])}</b>${r[1] ? `　${esc(r[1])}` : ""}</span></div>`).join("")}${e.res.length > 6 ? `<div class="st-p" style="font-size:.8rem">ほか${e.res.length - 6}件</div>` : ""}${e.bingo ? `<div class="st-it"><span class="ic">+${e.bingo[1]}</span><span><b>Nsビンゴ</b>　${e.bingo[0]}列達成</span></div>` : ""}</div>` : ""}`);
+  });
+  /* 書き込み */
+  S.posts.forEach(p=>{
+    if(!p.items.length) return;
+    out.push(`<div class="st-k" style="--i:0">${esc(p.name)}</div>${p.items.slice(0, 3).map((x, k)=>`<div class="st-q" style="--i:${k + 1}">${esc(x[2]).replace(/\n/g, "<br>")}<small>${esc(String(x[1]).replace(/\s+\d{1,2}:\d{2}(:\d{2})?$/, ""))}</small></div>`).join("")}${p.items.length > 3 ? `<div class="st-p" style="--i:4">ほか${p.items.length - 3}件</div>` : ""}`);
+  });
+  /* 集計シート */
+  if(S.sm && S.sm.length) out.push(`<div class="st-k" style="--i:0">${y}年の集計</div><div class="st-grid" style="--i:1">${S.sm.slice(0, 6).map(x=>`<div class="st-card"><div class="k">${esc(x.label)}</div><div class="v"${String(x.value).length > 6 ? ' style="font-size:1.1rem"' : ""}>${esc(x.value)}</div>${x.rank ? `<div class="s">${x.rank}位 / ${x.total}人</div>` : ""}</div>`).join("")}</div>`);
+  /* おわり */
+  out.push(`<div class="st-av" style="--i:0">${ph()}</div><div class="st-h" style="--i:1">${y}年も<br>おつかれさまでした！</div><div class="st-p" style="--i:2">${y + 1}年も NexuSquid でよろしくお願いします。</div>
+    <div class="st-btns" style="--i:3"><button data-st="memorial">記念画像を作る</button><button data-st="list" class="sub">記録を一覧で見る</button><button data-st="again" class="sub">もう一度見る</button><button data-st="close" class="sub">閉じる</button></div>`);
+  return out;
+}
+/* その月のメンバー全体の分布（募集＋参加の回数）。自分のいる区間を光らせる */
+function stHist(mo){
+  const all = mo.all || []; if(all.length < 3) return "";
+  const mx = Math.max.apply(null, all), step = Math.max(1, Math.ceil(mx / 8)), nb = Math.floor(mx / step) + 1;
+  const bins = Array(nb).fill(0); all.forEach(v=>bins[Math.floor(v / step)]++);
+  const hi = Math.max.apply(null, bins), me = mo.mine ? Math.floor(mo.mine / step) : -1;
+  const above = mo.mine ? all.filter(v=>v > mo.mine).length : 0, top = mo.mine ? Math.max(1, Math.round((above + 1) / all.length * 100)) : 0;
+  const lab = b => step === 1 ? String(b) : (b * step) + "〜";
+  return `<div class="st-hist" style="--i:2">
+    <div class="st-hk">${mo.mine ? `<b>${mo.mine}回</b>・募集参加した${all.length}人の中で<b>上位${top}%</b>` : `この月に募集・参加したのは${all.length}人`}</div>
+    <div class="st-hb">${bins.map((n, b)=>`<div class="${b === me ? "me" : ""}" title="${lab(b)}回：${n}人"><i style="height:${Math.max(4, n / hi * 100)}%;transition-delay:${(.6 + b * .05).toFixed(2)}s"></i>${b === me ? "<em>あなた</em>" : ""}</div>`).join("")}</div>
+    <div class="st-hx"><span>${step === 1 ? 0 : 1}回</span><span>${mx}回</span></div></div>`;
+}
+function stCount(el){
+  if(!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  el.querySelectorAll("[data-count]").forEach(n=>{
+    const to = +n.dataset.count, dec = String(n.dataset.count).indexOf(".") >= 0, D = 1100;
+    n.textContent = "0";
+    setTimeout(()=>{ const t0 = performance.now(); const step = t => { const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3); n.textContent = dec ? (to * e).toFixed(1) : Math.round(to * e); if(p < 1 && ST) requestAnimationFrame(step); }; requestAnimationFrame(step); }, 450);
+  });
+}
+function stNext(){ if(ST) stShow(ST.i + 1); }
+function stShow(i){
+  if(!ST) return;
+  const n = ST.slides.length; i = Math.max(0, Math.min(n - 1, i)); ST.i = i;
+  const slides = $("st").querySelectorAll(".st-slide");
+  slides.forEach((el, k)=>el.classList.toggle("on", k === i));
+  $("st").querySelectorAll(".st-bar i").forEach((el, k)=>{ el.classList.toggle("done", k < i); el.classList.remove("on", "last"); if(k === i){ void el.offsetWidth; el.classList.add("on"); if(k === n - 1) el.classList.add("last"); } });
+  stCount(slides[i]);
+  clearTimeout(ST.t); ST.left = ST.dur; ST.t0 = Date.now();
+  if(i < n - 1) ST.t = setTimeout(()=>{ if(ST && !ST.paused) stNext(); }, ST.dur);
+}
+function openStory(m){
+  if(!m || m.key !== getMe()){ toast("今年の振り返りは本人だけが見られます"); return; }
+  const th = memberTheme(m), base = normColor(th ? th.base : cssVar("--c-" + (CAT_KEY[m.mainCat] || "none"))) || "#5b3cf5";
+  const slides = storySlides(m);
+  ST = { m: m, slides: slides, i: 0, t: 0, dur: 7000, paused: false };
+  const st = $("st");
+  st.className = "st" + (lum(base) > .55 ? " lt" : "");
+  st.style.setProperty("--c", base); st.style.setProperty("--c2", shade(base, .65)); st.style.setProperty("--dur", ST.dur / 1000 + "s");
+  st.innerHTML = `<i class="st-blob b1"></i><i class="st-blob b2"></i><i class="st-blob b3"></i>
+    <div class="st-bar">${slides.map(()=>"<i><b></b></i>").join("")}</div><button class="st-x" data-st="close" aria-label="閉じる">✕</button>
+    <div class="st-nav prev" data-st="prev"></div><div class="st-nav next" data-st="next"></div>
+    ${slides.map(h=>`<section class="st-slide">${h}</section>`).join("")}`;
+  $("stback").hidden = false; document.body.classList.add("pf-open");
+  stShow(0);
+}
+function closeStory(){ if(!ST) return; clearTimeout(ST.t); if(ST.imgUrl) URL.revokeObjectURL(ST.imgUrl); ST = null; $("stback").hidden = true; $("st").innerHTML = ""; if(!cur && !tlOpen()) document.body.classList.remove("pf-open"); }
+let stHold = 0, stHeld = false;
+$("stback").addEventListener("click", e=>{
+  if(!ST) return;
+  if(stHeld){ stHeld = false; return; }   // 長押し（一時停止）のあとは進まない
+  const a = e.target.closest("[data-st]"); if(!a){ if(e.target === $("stback")) closeStory(); return; }
+  const v = a.dataset.st;
+  if(v === "close") closeStory();
+  else if(v === "next") stNext();
+  else if(v === "prev") stShow(ST.i - 1);
+  else if(v === "again") stShow(0);
+  else if(v === "memorial") openMemorial();
+  else if(v === "copyimg"){
+    if(!ST.imgBlob) return;
+    try{ navigator.clipboard.write([new ClipboardItem({ "image/png": ST.imgBlob })]).then(()=>toast("画像をコピーしました。Discord などに貼り付けできます"), ()=>toast("この端末・ブラウザでは画像をコピーできませんでした。「画像を保存」を使ってください")); }
+    catch(_e){ toast("この端末・ブラウザでは画像をコピーできませんでした。「画像を保存」を使ってください"); }
+  }
+  else if(v === "share"){ if(ST.imgFile) navigator.share({ files: [ST.imgFile], title: recapYear() + "年の振り返り" }).catch(function(){}); }
+  else if(v === "imgclose"){ const b = $("st").querySelector(".st-img"); if(b) b.remove(); ST.paused = false; }
+  else if(v === "list"){ const m = ST.m; closeStory(); openRecap(m); }
+});
+/* 画面を長押しすると一時停止 */
+$("stback").addEventListener("pointerdown", e=>{
+  if(!ST || !e.target.closest(".st-nav")) return;
+  clearTimeout(stHold); stHold = setTimeout(()=>{ if(!ST) return; ST.paused = true; stHeld = true; clearTimeout(ST.t); ST.left = Math.max(300, ST.left - (Date.now() - ST.t0)); $("st").classList.add("paused"); }, 300);
+});
+["pointerup", "pointercancel", "pointerleave"].forEach(t=>$("stback").addEventListener(t, ()=>{
+  clearTimeout(stHold);
+  if(ST && ST.paused){ ST.paused = false; $("st").classList.remove("paused"); ST.t0 = Date.now(); if(ST.i < ST.slides.length - 1) ST.t = setTimeout(()=>{ if(ST && !ST.paused) stNext(); }, ST.left); }
+}));
+addEventListener("keydown", e=>{ if(!ST) return; if(e.key === "ArrowRight" || e.key === " "){ e.preventDefault(); stNext(); } else if(e.key === "ArrowLeft") stShow(ST.i - 1); else if(e.key === "Escape") closeStory(); });
 
 /* ---------- ボタンのつなぎ込み ---------- */
 $("tools").addEventListener("click", e=>{
   const b = e.target.closest("[data-tool]"); if(!b) return;
   if(!members.length){ toast("読み込み中です"); return; }
-  ({recent: openRecent, growth: openGrowth, stats: openStats, stale: openStale, fes: openFes, region: openRegion})[b.dataset.tool]();
+  ({recent: openRecent, growth: openGrowth, stats: openStats, stale: openStale, fes: openFes, recap: openMyRecap})[b.dataset.tool]();
 });
 $("selTeam").addEventListener("click", ()=>{ const n = selList().length; if(n < 4){ toast("チーム分けには4人以上選んでください（今は" + n + "人）"); return; } openTeam(); });
 $("selTime").addEventListener("click", ()=>{ const n = selList().length; if(n < 2){ toast("2人以上選んでください"); return; } openOverlap(); });
