@@ -1577,8 +1577,10 @@ function awDateText(a){
   const a0 = d.ts[0], a1 = d.ts[d.ts.length-1];
   return one(a0) + "〜" + one(a1, a0);
 }
+const FLAG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3h2v18H5zM8 4h10l-2.5 4L18 12H8z"/></svg>';
 function awardsSection(m){
-  const list = awardsOf(m); if(!list.length) return "";
+  /* 優勝（大会結果（手入力））＋ 出場（〇〇大会出場） */
+  const list = awardsOf(m).concat(typeof entriesOf === "function" ? entriesOf(m) : []); if(!list.length) return "";
   /* 並び順：①優勝が上 → ②その中で日付が古い順（日付なしは最後） */
   const order = {win:0, second:1, entry:2, other:3};
   const dkey = a => awTs(a) || Infinity;
@@ -1586,14 +1588,14 @@ function awardsSection(m){
   const mate = n => { const k = norm(n), mm = members.find(x=>x.key===k); return mm ? `<span class="person mate" data-key="${esc(mm.key)}">${avatarSmall(mm)}<b>${esc(mm.name)}</b></span>` : `<span class="mate-off">${esc(n)}</span>`; };
   const rows = sorted.map(a=>{
     const d = awDateText(a);
-    const head = `<span class="aw-ic">${TROPHY_SVG}</span><span class="aw-d">${esc(d)}</span><span class="aw-tt"><b>${esc(a.title)}</b>${a.team?`<span class="aw-tg">${esc(a.team)}</span>`:""}</span><span class="aw-sub"><span>${esc(d)}</span>${a.team?`<span class="aw-tg">${esc(a.team)}</span>`:""}</span>`;
+    const head = `<span class="aw-ic">${a.type === "entry" ? FLAG_SVG : TROPHY_SVG}</span><span class="aw-d">${esc(d)}</span><span class="aw-tt"><b>${esc(a.title)}</b>${a.team?`<span class="aw-tg">${esc(a.team)}</span>`:""}${a.result?`<span class="aw-tg">${esc(a.result)}</span>`:""}</span><span class="aw-sub"><span>${esc(d)}</span>${a.team?`<span class="aw-tg">${esc(a.team)}</span>`:""}${a.result?`<span class="aw-tg">${esc(a.result)}</span>`:""}</span>`;
     /* メンバーがいない（1人で出た・記録がない）ときは「詳しく見る」を出さない */
     if(!a.mates.length) return `<div class="aw-r aw-${a.type}"><div class="aw-s">${head}<span></span></div></div>`;
     return `<details class="aw-r aw-${a.type}" data-i="${a.idx}"${AW_OPEN.has(a.idx)?" open":""}>
       <summary class="aw-s">${head}<span class="aw-more"></span></summary>
       <div class="aw-x"><div class="aw-xr"><small>メンバー</small><span class="aw-ms">${a.mates.map(mate).join("")}</span></div></div></details>`;
   }).join("");
-  return `<div class="pf-sec"><h3>大会実績${winsOf(m)?`<span class="aw-sum">優勝 ${winsOf(m)}回</span>`:""}</h3><div class="aw2">${rows}</div></div>`;
+  return `<div class="pf-sec"><h3>大会実績<span class="aw-sum">${list.length > winsOf(m) ? `出場 ${list.length}回` : ""}${winsOf(m) ? `${list.length > winsOf(m) ? "・" : ""}優勝 ${winsOf(m)}回` : ""}</span></h3><div class="aw2">${rows}</div></div>`;
 }
 function personChip(m){ return `<span class="person" data-key="${esc(m.key)}">${avatarSmall(m)}<b>${esc(m.name)}</b><span>${m.power||"–"}</span></span>`; }
 function wtile(slot, w, extra){
@@ -2595,7 +2597,7 @@ let YEARLY = {};
 let ENTRIES = {};
 function setEntries(list){
   ENTRIES = {};
-  (list || []).forEach((r, idx)=>(r.names || []).forEach((n, i)=>{ const k = norm(n); (ENTRIES[k] = ENTRIES[k] || []).push({ title: r.title, team: r.team || "", date: r.date || "", result: r.result || "", type: "entry", mates: r.names.filter((_, j)=>j !== i), idx: 100000 + idx }); }));
+  (list || []).forEach((r, idx)=>(r.names || []).forEach((n, i)=>{ const k = norm(n); (ENTRIES[k] = ENTRIES[k] || []).push({ title: r.title, team: r.team || "", date: r.date || "", result: r.result || "", type: "entry", mates: r.all || r.names.length > 8 ? [] : r.names.filter((_, j)=>j !== i), idx: 100000 + idx });   /* 参加者全員の名簿（r.all）は一緒に出た人を出さない */ }));
 }
 function entriesOf(m){ return (m && ENTRIES[m.key]) || []; }
 function setYearly(o){ YEARLY = o && typeof o === "object" ? o : {}; }
